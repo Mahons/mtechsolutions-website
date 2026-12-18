@@ -10,6 +10,7 @@ export default function Footer() {
         <div className="lg:col-span-4">
           <Logo />
           <p className="t-small mt-5 max-w-xs">{SITE.tagline}</p>
+          <p className="t-meta mt-4 text-fg-subtle">Established 2007</p>
         </div>
         <nav className="lg:col-span-3" aria-labelledby="footer-services">
           <h2 id="footer-services" className="t-eyebrow text-fg-subtle">Services</h2>
