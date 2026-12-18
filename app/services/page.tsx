@@ -1,0 +1,36 @@
+import type { Metadata } from 'next';
+import PageHero from '../_components/sections/PageHero';
+import ServiceCards from '../_components/sections/ServiceCards';
+import EngagementSteps from '../_components/sections/EngagementSteps';
+import CtaBand from '../_components/sections/CtaBand';
+import SectionHeader from '../_components/ui/SectionHeader';
+import { pageMetadata } from '../_lib/seo';
+
+export const metadata: Metadata = pageMetadata({
+  title: 'Services',
+  description: 'OpenShift architecture, platform engineering, DevSecOps and enterprise architecture consulting, led directly by a Principal Architect.',
+  path: '/services/',
+});
+
+export default function ServicesPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Services"
+        title="Four areas of specialist consulting."
+        lead="OpenShift, platform engineering, DevSecOps and the architecture that connects them. Each service has a clear scope and a defined output."
+        crumbs={[{ name: 'Services', path: '/services/' }]}
+      />
+      <section className="section bg-paper" aria-label="Services">
+        <div className="container-x"><ServiceCards /></div>
+      </section>
+      <section className="section bg-white" aria-labelledby="how-title">
+        <div className="container-x">
+          <SectionHeader id="how-title" eyebrow="How engagements work" title="Assess, design, then build and hand over." intro="Your team owns the platform at the end." />
+          <div className="mt-12"><EngagementSteps /></div>
+        </div>
+      </section>
+      <CtaBand heading="Not sure which service fits? Let’s talk it through." />
+    </>
+  );
+}

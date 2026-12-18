@@ -1,0 +1,39 @@
+import type { Metadata } from 'next';
+import PageHero from '../_components/sections/PageHero';
+import Rich from '../_components/ui/Rich';
+import { PROFILE } from '../_lib/content';
+import { SITE } from '../_lib/site';
+import { pageMetadata } from '../_lib/seo';
+
+export const metadata: Metadata = pageMetadata({
+  title: 'Privacy notice',
+  description: 'How MTechSolutions Ltd uses personal data from this website: contact enquiries, bookings and analytics.',
+  path: '/privacy/',
+});
+
+// Draft only. It describes what the site does today; it is not legal advice and needs review before launch.
+export default function PrivacyPage() {
+  return (
+    <>
+      <PageHero eyebrow="Legal" title="Privacy notice" crumbs={[{ name: 'Privacy notice', path: '/privacy/' }]}>
+        <p className="t-small text-fg-subtle"><Rich text="[CONFIRM: privacy notice reviewed and approved, with last-updated date]" /></p>
+      </PageHero>
+      <section className="section bg-white">
+        <div className="container-x prose-mts max-w-[68ch]">
+          <h2>Who we are</h2>
+          <p><Rich text={`${SITE.legalName} (“MTechSolutions”, “I”) is registered in Ireland ${PROFILE.companyNumber}, registered office ${PROFILE.registeredOffice}. I am the data controller for personal data collected through this website. Contact: `} /><a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+          <h2>What I collect and why</h2>
+          <ul>
+            <li><strong>Enquiries.</strong> When you email me or use the contact form, I receive your name, email address, organisation (if given) and message. I use them only to reply and to discuss possible work. Legal basis: steps taken at your request before a contract, and legitimate interest in responding to business enquiries.</li>
+            <li><strong>Bookings.</strong> Calls are booked through Calendly, which processes the details you enter under its own privacy policy. The booking calendar loads only when you choose to open it.</li>
+            <li><strong>Analytics.</strong> This site uses Google Analytics 4 to understand how many people visit and which pages they read. <Rich text="[CONFIRM: consent approach for analytics cookies before launch]" /></li>
+          </ul>
+          <h2>How long I keep it</h2>
+          <p><Rich text="Enquiry emails are kept for [CONFIRM: retention period] unless they lead to work, when normal business record rules apply." /></p>
+          <h2>Your rights</h2>
+          <p>You can ask for a copy of your data, or ask me to correct or delete it, by emailing <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. You can also complain to the Data Protection Commission (dataprotection.ie).</p>
+        </div>
+      </section>
+    </>
+  );
+}

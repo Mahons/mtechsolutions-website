@@ -15,6 +15,32 @@ npm run dev
 
 Visit http://localhost:3000 to view the site locally.
 
+## Draft content and the build check
+
+Unconfirmed copy is written as `[CONFIRM: ...]`. It shows on the page as an amber "To confirm" marker.
+
+- `npm run build:draft` builds a preview with the markers visible.
+- `npm run build` (used by the deploy workflow) runs `scripts/check-content.mjs` first and **fails while any placeholder remains**, so draft copy cannot reach production by accident.
+- `npm run check:content` lists every remaining placeholder with its file and line.
+
+To preview a build locally: `npm run build:draft && python3 -m http.server 4173 -d out`, then open http://localhost:4173.
+
+## Contact form
+
+The site is static, so the form needs a form service to deliver messages.
+
+- Set `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT` at build time to any endpoint that accepts a JSON POST and answers 2xx (for example Formspree). Configure spam filtering at that service too.
+- Without it, submitting opens the visitor's email app with the message filled in, so the form always works.
+- Built-in spam checks: a hidden honeypot field and a 3-second minimum before submitting.
+
+## Where things live
+
+- `app/_lib/site.ts`: name, URLs, email, Calendly, LinkedIn and GA4 ID, plus navigation.
+- `app/_lib/content.ts`: service and case study copy.
+- `app/_lib/seo.ts`: page metadata helper and structured data.
+- `app/_components/`: `ui/` (buttons, icons, markers), `site/` (header, footer, analytics), `sections/` (page sections), `contact/` (form, Calendly).
+- `app/[legacy]/`: redirect pages for old URLs from the previous site.
+
 ## Deployment
 
 Every push to `main` builds the site and deploys it to production on GitHub Pages (`.github/workflows/deploy.yml`). Work on a branch and merge only when a change is ready to go live.

@@ -1,12 +1,16 @@
 {
   "name": "mtechsolutions-website",
   "version": "1.0.0",
-  "description": "MTechSolutions - Enterprise Architecture Consulting",
+  "description": "MTechSolutions: pragmatic platform architecture, specialising in Red Hat OpenShift",
   "scripts": {
     "dev": "next dev",
+    "check:content": "node scripts/check-content.mjs",
+    "prebuild": "node scripts/check-content.mjs",
     "build": "next build",
+    "build:draft": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "author": "Stephen Mahon",
@@ -15,7 +19,6 @@
     "@tailwindcss/postcss": "^4.1.17",
     "@types/node": "^24.10.1",
     "@types/react": "^19.2.5",
-    "autoprefixer": "^10.4.22",
     "next": "^16.0.3",
     "postcss": "^8.5.6",
     "react": "^19.2.0",
