@@ -11,7 +11,6 @@ This is the MTechSolutions professional consulting website, built with Next.js a
 ### Running the site locally
 
 ```bash
-cd mtechsolutions-site
 npm run dev
 ```
 
@@ -20,22 +19,20 @@ Visit `http://localhost:3000`.
 ### Installing dependencies
 
 ```bash
-cd mtechsolutions-site
 npm install
 ```
 
 ### Building for production
 
 ```bash
-cd mtechsolutions-site
 npm run build
 ```
 
-Output is written to `mtechsolutions-site/out/`.
+Output is written to `out/`.
 
 ## Site Architecture
 
-The Next.js app is located in `mtechsolutions-site/`.
+The Next.js app is at the repository root.
 
 ### Key directories
 
@@ -63,7 +60,6 @@ The Next.js app is located in `mtechsolutions-site/`.
 ### Configuration
 
 - **next.config.ts**: Enables static export (`output: 'export'`)
-- **tailwind.config.ts**: Tailwind CSS configuration
 - **tsconfig.json**: TypeScript configuration
 
 ## Domain and Deployment
@@ -72,4 +68,4 @@ The Next.js app is located in `mtechsolutions-site/`.
 - CNAME file in `public/` for custom domain
 - Repository: Mahons/mtechsolutions-website (renamed from redhat-notes, Dec 2026)
 - Deployed via GitHub Actions on push to `main` (see `.github/workflows/deploy.yml`)
-- Static output from `mtechsolutions-site/out/` is deployed to GitHub Pages
+- Static output from `out/` is deployed to GitHub Pages
