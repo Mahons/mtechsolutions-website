@@ -8,19 +8,20 @@ Professional consulting website for MTechSolutions, built with Next.js.
 
 ## Development
 
-The Next.js site is located in the `mtechsolutions-site/` directory.
-
-\`\`\`bash
-cd mtechsolutions-site
+```bash
 npm install
 npm run dev
-\`\`\`
+```
 
 Visit http://localhost:3000 to view the site locally.
 
 ## Deployment
 
-The site automatically deploys to GitHub Pages via GitHub Actions when changes are pushed to the main branch.
+Every push to `main` builds the site and deploys it to production on GitHub Pages (`.github/workflows/deploy.yml`). Work on a branch and merge only when a change is ready to go live.
+
+- Static export: `npm run build` writes the site to `out/`.
+- Custom domain: `public/CNAME` (www.mtechsolutions.ie). The domain is also set under Settings > Pages.
+- GitHub Pages cannot set HTTP headers or server-side redirects.
 
 ## About
 
