@@ -1,5 +1,5 @@
 // Website copy. Source: "MTechSolutions website copy (draft for review)", 18 Dec 2026.
-// Text in the form [CONFIRM: ...] is unconfirmed. It renders as a visible marker, and
+// Text in the form [CONFIRM: <note>] is unconfirmed. It renders as a visible marker, and
 // `npm run build` refuses to build while any remain (scripts/check-content.mjs).
 
 import { SITE } from './site';
@@ -79,9 +79,9 @@ export const SERVICES: Service[] = [
     ],
     offersHeading: 'What I offer',
     offers: [
-      { title: 'OpenShift Architecture Assessment', body: 'A fixed-scope review of your current or planned platform, over [CONFIRM: 2 to 4] weeks. It covers cluster design, multi-cluster management, GitOps, security, identity and day-2 operations. You receive a written report, a briefing for your team and a prioritised, costed roadmap. Most clients start here.' },
+      { title: 'OpenShift Architecture Assessment', body: 'A fixed-scope review of your current or planned platform, about [CONFIRM: 5 to 8] days of my time spread over three to four weeks. It covers cluster design, multi-cluster management, GitOps, security, identity and day-2 operations. You receive a written report, a briefing for your team and a prioritised, costed roadmap. Most clients start here.' },
       { title: 'Platform architecture and delivery', body: 'Design and build of your platform with your team: cluster topology, multi-cluster management with Advanced Cluster Management, GitOps with Argo CD, pipelines with Tekton or Azure DevOps, automation with Ansible, image management with Quay, and identity integration with Keycloak or Active Directory.' },
-      { title: 'Architecture advisory', body: 'Ongoing senior input for a platform team: design reviews, upgrade planning and decisions that are hard to reverse.' },
+      { title: 'Architecture advisory', body: 'Ongoing senior input for a platform team, typically one or two days a month: design reviews, upgrade planning and decisions that are hard to reverse.' },
     ],
     process: ENGAGEMENT_STEPS,
     sections: [
@@ -150,7 +150,7 @@ export const SERVICES: Service[] = [
       { title: 'Pipeline design', body: 'Bringing these controls into CI/CD so that security is a property of the delivery process, not a separate review at the end.' },
     ],
     engagements: [
-      { title: 'Supply chain review', body: '[CONFIRM: 2 to 3] weeks. An assessment of your current controls against good practice and your obligations, with a prioritised plan.' },
+      { title: 'Supply chain review', body: 'About [CONFIRM: 5] days of my time over two to three weeks. An assessment of your current controls against good practice and your obligations, with a prioritised plan.' },
       { title: 'Design and implement', body: 'Hands-on delivery of the controls with your platform and security teams.' },
     ],
     relatedCaseStudies: ['enterprise-devsecops', 'modern-engineering-programme'],
@@ -185,7 +185,7 @@ export const SERVICES: Service[] = [
       { heading: 'Why pragmatic', paragraphs: ['I have worked on systems that stay in production for well over a decade [CONFIRM: wording, based on CJIP’s time in service]. That teaches you to favour designs a team can understand, operate and change, over designs that look impressive in a diagram. I bring that bias to every engagement.'] },
     ],
     engagements: [
-      { title: 'Principal Architect contract', body: 'Six months or longer, embedded in your team or a partner’s engagement.' },
+      { title: 'Architecture advisory', body: 'A set number of days a month as senior architect to a programme, directly or as part of a partner’s engagement.' },
       { title: 'Architecture review', body: 'A focused review of a design, programme or technology choice, with a written recommendation.' },
     ],
     relatedCaseStudies: ['api-management', 'ci-cd-modernisation'],
@@ -299,7 +299,7 @@ export const AWARDS = [
 ];
 
 export const PROFILE = {
-  availability: 'Available for new engagements from [CONFIRM: month and year].',
+  availability: 'Taking on a small number of short, fixed-scope engagements in 2027.',
   companyNumber: 'company number 435301',
   registeredOffice: 'Tai Mo Shan, 718 Howth Road, Raheny, Dublin 5, D05 P2C5, Ireland',
 };

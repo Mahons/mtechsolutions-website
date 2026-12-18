@@ -20,9 +20,9 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const ENGAGEMENTS = [
-  { name: 'Architecture assessment', terms: 'Fixed scope · [CONFIRM: 2 to 4] weeks', body: 'A review of your platform’s design, security and operations, ending in a prioritised, costed roadmap.', cta: { label: 'Request an assessment', href: '/contact/?enquiry=assessment' }, primary: true },
-  { name: 'Consulting and delivery', terms: 'Time and materials · typically [CONFIRM: 3 to 12] months', body: 'Hands-on architecture and build, with handover to your team.', cta: { label: 'Discuss a platform', href: '/contact/?enquiry=consulting' } },
-  { name: 'Principal Architect contract', terms: '6 months or longer', body: 'Senior architecture and technical leadership for a programme, directly or through a delivery partner.', cta: { label: 'Check availability', href: '/contact/?enquiry=contract' } },
+  { name: 'Architecture assessment', terms: 'Fixed scope · about [CONFIRM: 5 to 8] days over 3 to 4 weeks', body: 'A review of your platform’s design, security and operations, ending in a prioritised, costed roadmap.', cta: { label: 'Request an assessment', href: '/contact/?enquiry=assessment' }, primary: true },
+  { name: 'Architecture advisory', terms: 'Retainer · typically 1 to 2 days a month', body: 'Ongoing senior input for your platform team: design reviews, upgrade planning and the decisions that are hard to reverse.', cta: { label: 'Discuss advisory', href: '/contact/?enquiry=consulting' } },
+  { name: 'Focused design work', terms: 'Defined scope · a few days at a time', body: 'A design review, a target architecture or a hands-on block of build work with your team, directly or through a delivery partner.', cta: { label: 'Check availability', href: '/contact/?enquiry=contract' } },
 ];
 
 export default function HomePage() {
@@ -60,7 +60,7 @@ export default function HomePage() {
                 <dl className="mt-5 divide-y divide-ink-700 border-y border-ink-700">
                   {[
                     ['Format', 'Fixed scope, remote'],
-                    ['Duration', '[CONFIRM: 2 to 4] weeks'],
+                    ['Effort', 'About [CONFIRM: 5 to 8] days over 3 to 4 weeks'],
                     ['Covers', 'Clusters, multi-cluster, GitOps, security, identity, operations'],
                     ['You get', 'A prioritised, costed roadmap'],
                   ].map(([k, v]) => (

@@ -22,8 +22,8 @@ const MIN_FILL_MS = 3000;
 
 export const ENQUIRY_TYPES = [
   { value: 'assessment', label: 'OpenShift architecture assessment' },
-  { value: 'consulting', label: 'Platform, DevSecOps or architecture consulting' },
-  { value: 'contract', label: 'Principal Architect contract or partner engagement' },
+  { value: 'consulting', label: 'Architecture advisory or consulting' },
+  { value: 'contract', label: 'Focused design work or a partner engagement' },
   { value: 'other', label: 'Something else' },
 ] as const;
 

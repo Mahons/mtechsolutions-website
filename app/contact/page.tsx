@@ -76,7 +76,7 @@ export default function ContactPage() {
           <div>
             <p className="t-eyebrow text-brand-600">For delivery partners and agencies</p>
             <h2 id="partners-title" className="t-h3 mt-4 text-text">Need a senior OpenShift or platform architect for a client?</h2>
-            <p className="t-body mt-4 text-text-muted">Email me with the role, dates and location. I work through my limited company and can send a CV on request.</p>
+            <p className="t-body mt-4 text-text-muted">Email me with the scope, dates and location. I take short or part-time engagements, work through my limited company and can send a CV on request.</p>
             <p className="t-body mt-4 font-semibold text-text"><Rich text={PROFILE.availability} /></p>
           </div>
           <div>
