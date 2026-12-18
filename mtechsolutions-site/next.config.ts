@@ -5,8 +5,6 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
-  // Remove basePath if using custom domain
-  // basePath: '/redhat-notes',
 };
 
 export default nextConfig;

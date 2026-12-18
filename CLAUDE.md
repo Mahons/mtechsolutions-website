@@ -70,6 +70,6 @@ The Next.js app is located in `mtechsolutions-site/`.
 
 - Production URL: https://www.mtechsolutions.ie
 - CNAME file in `public/` for custom domain
-- Repository: mahons/redhat-notes
+- Repository: Mahons/mtechsolutions-website (renamed from redhat-notes, Dec 2026)
 - Deployed via GitHub Actions on push to `main` (see `.github/workflows/deploy.yml`)
 - Static output from `mtechsolutions-site/out/` is deployed to GitHub Pages
