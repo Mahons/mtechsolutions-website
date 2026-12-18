@@ -43,6 +43,8 @@ export const organisationSchema = {
   logo: absoluteUrl('/logo.png'),
   image: absoluteUrl('/og-image.png'),
   email: SITE.email,
+  foundingDate: '2007',
+  identifier: { '@type': 'PropertyValue', propertyID: 'Companies Registration Office (Ireland) company number', value: '435501' },
   description: SITE.tagline,
   address: { '@type': 'PostalAddress', addressLocality: 'Dublin', addressCountry: 'IE' },
   areaServed: [{ '@type': 'Country', name: 'Ireland' }, { '@type': 'Place', name: 'Europe' }],

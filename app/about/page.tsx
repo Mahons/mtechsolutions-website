@@ -94,7 +94,7 @@ export default function AboutPage() {
             <div>
               <h2 className="t-h3 text-text">MTechSolutions</h2>
               <p className="t-body mt-4 text-text-muted">
-                <Rich text={`MTechSolutions Ltd is my consulting company, registered in Ireland ${PROFILE.companyNumber}. It is a Red Hat Ready Partner. I work with clients directly and through delivery partners and Red Hat partners, remotely across Europe and on site in Ireland.`} />
+                <Rich text={`MTechSolutions Ltd is my consulting company, registered in Ireland, ${PROFILE.companyNumber}. It is a Red Hat Ready Partner. I work with clients directly and through delivery partners and Red Hat partners, remotely across Europe and on site in Ireland.`} />
               </p>
             </div>
             <div>

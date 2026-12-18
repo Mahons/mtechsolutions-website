@@ -21,7 +21,7 @@ export default function PrivacyPage() {
       <section className="section bg-white">
         <div className="container-x prose-mts max-w-[68ch]">
           <h2>Who we are</h2>
-          <p><Rich text={`${SITE.legalName} (“MTechSolutions”, “I”) is registered in Ireland ${PROFILE.companyNumber}, registered office ${PROFILE.registeredOffice}. I am the data controller for personal data collected through this website. Contact: `} /><a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+          <p><Rich text={`${SITE.legalName} (“MTechSolutions”, “I”) is registered in Ireland, ${PROFILE.companyNumber}, registered office ${PROFILE.registeredOffice}. I am the data controller for personal data collected through this website. Contact: `} /><a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
           <h2>What I collect and why</h2>
           <ul>
             <li><strong>Enquiries.</strong> When you email me or use the contact form, I receive your name, email address, organisation (if given) and message. I use them only to reply and to discuss possible work. Legal basis: steps taken at your request before a contract, and legitimate interest in responding to business enquiries.</li>

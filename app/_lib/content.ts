@@ -300,7 +300,7 @@ export const AWARDS = [
 
 export const PROFILE = {
   availability: 'Available for new engagements from [CONFIRM: month and year].',
-  companyNumber: '[CONFIRM: company number]',
+  companyNumber: 'company number 435501',
   registeredOffice: '[CONFIRM: registered office]',
 };
 
