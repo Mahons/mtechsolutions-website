@@ -1,7 +1,8 @@
 // Site-wide constants. Every external link the site uses lives here.
 export const SITE = {
   name: 'MTechSolutions',
-  legalName: 'MTechSolutions Ltd',
+  // MTechSolutions is a registered business name of this company (CRO).
+  legalName: 'Mahon Technology Solutions Limited',
   url: 'https://www.mtechsolutions.ie',
   tagline: 'Pragmatic platform architecture, specialising in Red Hat OpenShift.',
   email: 'stephen@mtechsolutions.ie',

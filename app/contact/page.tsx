@@ -90,7 +90,7 @@ export default function ContactPage() {
                 </a>
               </li>
               <li>Based in Dublin, Ireland. Working remotely across Europe and on site in Ireland.</li>
-              <li><Rich text={`${SITE.legalName}, registered in Ireland, ${PROFILE.companyNumber}. Registered office: ${PROFILE.registeredOffice}.`} /></li>
+              <li><Rich text={`${SITE.name} is a business name of ${SITE.legalName}, registered in Ireland, ${PROFILE.companyNumber}. Registered office: ${PROFILE.registeredOffice}.`} /></li>
             </ul>
           </div>
         </div>

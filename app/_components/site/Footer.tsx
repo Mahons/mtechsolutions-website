@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import Logo from '../ui/Logo';
-import Rich from '../ui/Rich';
 import { PROFILE } from '../../_lib/content';
 import { SERVICE_NAV, SITE } from '../../_lib/site';
 
@@ -42,7 +41,7 @@ export default function Footer() {
       <div className="border-t border-ink-700">
         <div className="container-x flex flex-col gap-2 py-6 t-small text-fg-subtle sm:flex-row sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {SITE.legalName}. Registered in Ireland, <Rich text={PROFILE.companyNumber} />. Red Hat Ready Partner.
+            © {new Date().getFullYear()} {SITE.legalName}, trading as {SITE.name}. Registered in Ireland, {PROFILE.companyNumber}. Red Hat Ready Partner.
           </p>
           <p><Link href="/privacy/" className="hover:text-fg">Privacy notice</Link></p>
         </div>

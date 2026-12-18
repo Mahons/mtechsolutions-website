@@ -300,8 +300,8 @@ export const AWARDS = [
 
 export const PROFILE = {
   availability: 'Available for new engagements from [CONFIRM: month and year].',
-  companyNumber: 'company number 435501',
-  registeredOffice: '[CONFIRM: registered office]',
+  companyNumber: 'company number 435301',
+  registeredOffice: 'Tai Mo Shan, 718 Howth Road, Raheny, Dublin 5, D05 P2C5, Ireland',
 };
 
 export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug);
