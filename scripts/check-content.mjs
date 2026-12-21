@@ -15,6 +15,8 @@ function walk(dir) {
     if (statSync(full).isDirectory()) walk(full);
     else if (/\.(tsx?|mdx?)$/.test(name)) {
       readFileSync(full, 'utf8').split('\n').forEach((line, i) => {
+        // Comments that explain the convention are not placeholders.
+        if (/^\s*(\/\/|\/\*|\*|\{\/\*)/.test(line)) return;
         for (const m of line.matchAll(/\[CONFIRM: [^\]]+\]/g)) hits.push(`${relative(ROOT, full)}:${i + 1}  ${m[0]}`);
       });
     }
