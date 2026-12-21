@@ -169,7 +169,7 @@ export default async function ServicePage({ params }: Params) {
           description: s.metaDescription,
           url: absoluteUrl(s.path),
           provider: { '@id': `${SITE.url}/#organisation` },
-          areaServed: [{ '@type': 'Country', name: 'Ireland' }, { '@type': 'Place', name: 'Europe' }],
+          areaServed: 'Worldwide',
         }}
       />
     </>

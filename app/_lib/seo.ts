@@ -47,7 +47,7 @@ export const organisationSchema = {
   identifier: { '@type': 'PropertyValue', propertyID: 'Companies Registration Office (Ireland) company number', value: '435301' },
   description: SITE.tagline,
   address: { '@type': 'PostalAddress', addressLocality: 'Dublin', addressCountry: 'IE' },
-  areaServed: [{ '@type': 'Country', name: 'Ireland' }, { '@type': 'Place', name: 'Europe' }],
+  areaServed: 'Worldwide',
   founder: { '@id': `${SITE.url}/about/#stephen-mahon` },
   sameAs: [SITE.linkedinCompany],
   knowsAbout: ['Red Hat OpenShift', 'Platform engineering', 'DevSecOps', 'Software supply chain security', 'Enterprise architecture'],

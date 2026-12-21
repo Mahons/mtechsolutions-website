@@ -89,7 +89,7 @@ export default function ContactPage() {
                   linkedin.com/in/stephenmahon<span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
-              <li>Based in Dublin, Ireland. Working remotely across Europe and on site in Ireland.</li>
+              <li>Based in Dublin, Ireland. Working remotely with clients worldwide, and on site in Ireland.</li>
               <li><Rich text={`${SITE.name} is a business name of ${SITE.legalName}, registered in Ireland, ${PROFILE.companyNumber}. Registered office: ${PROFILE.registeredOffice}.`} /></li>
             </ul>
           </div>
