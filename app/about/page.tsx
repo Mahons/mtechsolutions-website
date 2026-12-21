@@ -100,7 +100,7 @@ export default function AboutPage() {
             <div>
               <h2 className="t-h3 text-text">Outside work</h2>
               <p className="t-body mt-4 text-text-muted">
-                <Rich text="I coach the Raheny United FC under-11 girls’ team, which MTechSolutions is proud to sponsor. [CONFIRM: still current for 2027, and the right age group]" />
+                <Rich text="I coach the Raheny United FC under-12 girls’ team, which MTechSolutions is proud to sponsor." />
               </p>
             </div>
             <a href={SITE.linkedinPerson} target="_blank" rel="noopener noreferrer" className="link-arrow text-brand-600">
