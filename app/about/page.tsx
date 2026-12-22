@@ -11,11 +11,7 @@ import { pageMetadata, personSchema } from '../_lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   title: 'About Stephen Mahon, Principal Architect',
-<<<<<<< HEAD
-  description: '25 years in technology, nearly 20 delivering enterprise systems for a national policing service. Two-time overall eGovernment Award winner.',
-=======
   description: '25 years in technology, nearly 20 delivering enterprise systems for a large public sector organisation. Two-time overall eGovernment Award winner.',
->>>>>>> 57349a0bdba7cf6feeab1b47b0a3db4d7c4a93c5
   path: '/about/',
   type: 'profile',
 });
@@ -33,11 +29,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About"
         title="Stephen Mahon, Principal Architect."
-<<<<<<< HEAD
-        lead="I am a Principal Software Architect with around 25 years in technology. For nearly 20 of those years I have designed and delivered enterprise solutions for a national policing service, an environment where security, audit and long-lived systems are part of every decision."
-=======
         lead="I am a Principal Software Architect with around 25 years in technology. For nearly 20 of those years I have designed and delivered enterprise solutions for a large public sector organisation, an environment where security, audit and long-lived systems are part of every decision."
->>>>>>> 57349a0bdba7cf6feeab1b47b0a3db4d7c4a93c5
         crumbs={[{ name: 'About', path: '/about/' }]}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
