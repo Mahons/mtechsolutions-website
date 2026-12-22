@@ -219,7 +219,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     metaDescription: 'Integrating container platform, CI/CD, code quality, artefact management and security scanning into one engineering capability.',
     context: 'Delivery teams in a national policing service used a range of tools for source control, pipelines, code quality, artefact management and security scanning, adopted at different times by different teams.',
     challenge: 'The tools did not work together as a whole. Standards, visibility and security controls varied from team to team.',
-    role: 'I lead the programme as architect and technical lead, with a small team of engineers and a project manager.',
+    role: 'I lead the programme, directing a small supplier team of engineers and a project manager.',
     approach: 'Designed an integrated engineering platform that connects the container platform, CI/CD, code quality analysis, artefact and image repositories, open source governance and identity into one supported path from code to production. Standards and shared pipeline templates give teams a consistent, secure default.',
     outcomes: [
       'One supported engineering path replacing separate, team-by-team tooling.',
