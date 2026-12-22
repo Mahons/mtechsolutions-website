@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import { trackEvent } from '../../_lib/analytics';
 import { SITE } from '../../_lib/site';
 
 /*
@@ -22,12 +23,13 @@ const MIN_FILL_MS = 3000;
 
 export const ENQUIRY_TYPES = [
   { value: 'assessment', label: 'OpenShift architecture assessment' },
+  { value: 'migration', label: '3scale migration assessment' },
   { value: 'consulting', label: 'Architecture advisory or consulting' },
   { value: 'contract', label: 'Focused design work or a partner engagement' },
   { value: 'other', label: 'Something else' },
 ] as const;
 
-type Values = { name: string; email: string; organisation: string; enquiry: string; message: string; consent: boolean };
+type Values = { name: string; email: string; organisation: string; enquiry: string; source: string; message: string; consent: boolean };
 type Errors = Partial<Record<keyof Values, string>>;
 type Status = 'idle' | 'submitting' | 'success' | 'mailto' | 'error';
 
@@ -54,7 +56,7 @@ export default function ContactForm() {
   const formId = useId();
   const startedAt = useRef<number>(Date.now());
   const statusRef = useRef<HTMLDivElement>(null);
-  const [values, setValues] = useState<Values>({ name: '', email: '', organisation: '', enquiry: '', message: '', consent: false });
+  const [values, setValues] = useState<Values>({ name: '', email: '', organisation: '', enquiry: '', source: '', message: '', consent: false });
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>('idle');
   const [serverError, setServerError] = useState('');
@@ -98,7 +100,7 @@ export default function ContactForm() {
 
     if (!ENDPOINT) {
       const subject = `Website enquiry: ${enquiryLabel}`;
-      const body = `${values.message}\n\n${values.name}${values.organisation ? `\n${values.organisation}` : ''}\n${values.email}`;
+      const body = `${values.message}\n\n${values.name}${values.organisation ? `\n${values.organisation}` : ''}\n${values.email}${values.source ? `\nHeard about you: ${values.source}` : ''}`;
       window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       setStatus('mailto');
       return;
@@ -115,10 +117,12 @@ export default function ContactForm() {
           email: values.email,
           organisation: values.organisation,
           enquiry: enquiryLabel,
+          source: values.source,
           message: values.message,
         }),
       });
       if (!res.ok) throw new Error(`Status ${res.status}`);
+      trackEvent('generate_lead');
       setStatus('success');
     } catch {
       setServerError('Sorry, your message could not be sent. Please try again, or email me directly at');
@@ -198,6 +202,12 @@ export default function ContactForm() {
           value={values.message} onChange={(e) => set('message', e.target.value)}
           aria-invalid={!!errors.message} aria-describedby={describedBy('message', true)} />
         {errors.message && <p id={id('message-error')} className="field-error">{errors.message}</p>}
+      </div>
+
+      <div>
+        <label htmlFor={id('source')} className="field-label">How did you hear about me? <span className="font-normal text-text-subtle">(optional)</span></label>
+        <input id={id('source')} name="source" type="text" maxLength={160} className={field}
+          value={values.source} onChange={(e) => set('source', e.target.value)} />
       </div>
 
       {/* Honeypot: hidden from people and assistive technology; bots tend to fill it. */}

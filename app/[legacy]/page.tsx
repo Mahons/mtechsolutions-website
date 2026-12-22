@@ -5,7 +5,8 @@ import { absoluteUrl } from '../_lib/site';
 /*
  * Old URLs from the pre-2025 site. GitHub Pages cannot send server redirects, so each
  * old path gets a small static page that redirects with <meta http-equiv="refresh">,
- * points its canonical at the new page and asks search engines not to index it.
+ * and points its canonical at the new page. Google treats an instant refresh as a permanent
+ * redirect. Do not add noindex: it would tell Google to drop the page instead of following it.
  */
 const LEGACY: Record<string, { to: string; label: string }> = {
   'application-modernisation': { to: '/services/enterprise-architecture/', label: 'Enterprise Architecture' },
@@ -22,7 +23,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const t = LEGACY[(await params).legacy];
   return {
     title: 'This page has moved',
-    robots: { index: false, follow: true },
     alternates: { canonical: absoluteUrl(t.to) },
   };
 }

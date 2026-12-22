@@ -11,8 +11,8 @@ import { SITE } from '../_lib/site';
 import { pageMetadata } from '../_lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Contact',
-  description: 'Book a 30-minute architecture call or email Stephen Mahon about OpenShift, platform engineering or DevSecOps work.',
+  title: 'Contact an OpenShift Architect',
+  description: 'Book a 30-minute architecture call or send an enquiry about OpenShift, platform engineering or DevSecOps work. Replies within one working day.',
   path: '/contact/',
 });
 
@@ -89,7 +89,7 @@ export default function ContactPage() {
                   linkedin.com/in/stephenmahon<span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
-              <li>Based in Dublin, Ireland. Working remotely with clients worldwide, and on site in Ireland.</li>
+              <li>Based in Dublin, Ireland. Working on site in Ireland, and remotely with clients in the UK, across Europe and worldwide.</li>
               <li><Rich text={`${SITE.name} is a business name of ${SITE.legalName}, registered in Ireland, ${PROFILE.companyNumber}. Registered office: ${PROFILE.registeredOffice}.`} /></li>
             </ul>
           </div>

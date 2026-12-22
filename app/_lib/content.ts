@@ -5,7 +5,7 @@
 import { SITE } from './site';
 
 export type Cta = { label: string; href: string };
-export type Offer = { title: string; body: string };
+export type Offer = { title: string; body: string; link?: Cta };
 
 export type Service = {
   slug: string;
@@ -23,7 +23,7 @@ export type Service = {
   problems?: string[];
   offersHeading: string;
   offers: Offer[];
-  sections?: { heading: string; paragraphs: string[] }[];
+  sections?: { heading: string; paragraphs: string[]; link?: Cta }[];
   engagements?: Offer[];
   process?: Offer[];
   relatedCaseStudies: string[];
@@ -33,6 +33,8 @@ export type Service = {
 export type CaseStudy = {
   slug: string;
   title: string;
+  /** Page title for search results; the visible heading is `title`. */
+  metaTitle: string;
   summary: string;
   metaDescription: string;
   context: string;
@@ -61,10 +63,10 @@ export const SERVICES: Service[] = [
     name: 'OpenShift Architecture and Consulting',
     eyebrow: 'Services · OpenShift',
     h1: 'Red Hat OpenShift architecture, from first cluster to enterprise platform.',
-    lead: 'I help organisations design, assess and build OpenShift platforms that are secure, operable and ready for the teams that will use them. You work directly with the architect, from the first workshop to handover.',
+    lead: 'OpenShift consulting for organisations that need a Kubernetes platform that is secure, operable and ready for the teams that will use it. I assess, design and build it with you. You work directly with the architect, from the first workshop to handover.',
     cardSummary: 'Design, review and delivery of Red Hat OpenShift platforms, starting with a fixed-scope architecture assessment.',
-    metaTitle: 'OpenShift Architecture and Consulting',
-    metaDescription: 'Red Hat OpenShift architecture assessments, design and delivery, led directly by a Principal Architect. Fixed-scope assessments to start.',
+    metaTitle: 'OpenShift Consulting and Architecture Services',
+    metaDescription: 'OpenShift consulting led by the architect who does the work: cluster design, multi-cluster management with ACM, GitOps with Argo CD, and advisory.',
     primaryCta: { label: 'Request an architecture assessment', href: '/contact/?enquiry=assessment' },
     audience: [
       'Heads of platform and engineering directors standing up or scaling OpenShift.',
@@ -81,19 +83,31 @@ export const SERVICES: Service[] = [
     ],
     offersHeading: 'What I offer',
     offers: [
-      { title: 'OpenShift Architecture Assessment', body: 'A fixed-scope review of your current or planned platform, 5 to 8 days of my time spread over three to four weeks, provided the relevant teams are available to meet. Most of that time goes on analysis; the rest on the report, the briefing and one round of revisions with you. It covers cluster design, multi-cluster management, GitOps, security, identity and day-2 operations. You receive a written report, a briefing for your team and a prioritised, costed roadmap. Most clients start here.' },
+      { title: 'OpenShift Architecture Assessment', body: 'A fixed-scope review of your current or planned platform, 5 to 8 days of my time spread over three to four weeks, provided the relevant teams are available to meet. Most of that time goes on analysis; the rest on the report, the briefing and one round of revisions with you. It covers cluster design, multi-cluster management, GitOps, security, identity and day-2 operations. You receive a written report, a briefing for your team and a prioritised, costed roadmap. Most clients start here.', link: { label: 'What the assessment covers', href: '/services/openshift-architecture-assessment/' } },
       { title: 'Platform architecture and delivery', body: 'Design and build of your platform with your team: cluster topology, multi-cluster management with Advanced Cluster Management, GitOps with Argo CD, pipelines with Tekton or Azure DevOps, automation with Ansible, image management with Quay, and integration with your identity platform and existing directory.' },
       { title: 'Architecture advisory', body: 'Ongoing senior input for a platform team, typically one or two days a month: design reviews, upgrade planning and decisions that are hard to reverse.' },
     ],
     process: ENGAGEMENT_STEPS,
     sections: [
       {
+        heading: 'Multi-cluster management with ACM',
+        paragraphs: [
+          'Once you run more than one cluster, consistency becomes the hard part. I design how Red Hat Advanced Cluster Management (ACM) fits your estate: where the hub cluster sits, how clusters are grouped, which policies apply to all of them, and how upgrades roll out.',
+        ],
+      },
+      {
+        heading: 'OpenShift GitOps and Argo CD consulting',
+        paragraphs: [
+          'With GitOps, Git holds the agreed state of the platform and its applications, and Argo CD keeps the clusters matched to it. I help with the decisions that are awkward to change later: repository structure, tenancy and access, promotion between environments, and how secrets are handled.',
+        ],
+      },
+      {
         heading: 'Moving off 3scale API Management',
         paragraphs: [
           'Red Hat is retiring 3scale API Management. The hosted service closes on 30 June 2027, and maintenance support for self-managed installations ends on 31 December 2027, with paid extended support available until the end of 2030. That is less time than it sounds, because every team that publishes or consumes your APIs has to move and test.',
-          'I offer a short, fixed-scope migration assessment: an inventory of your APIs, policies and consumers, a vendor-neutral comparison of the replacement options against your requirements, and a phased migration plan with the risks and effort of each step. It takes 4 to 6 days of my time, including one round of revisions, provided the relevant teams are available.',
-          'I have eight years of hands-on experience with Traefik, one of the common replacement options. I still assess every option against your requirements rather than starting from a preferred product.',
+          'I offer a short, fixed-scope assessment that gives you an inventory, a vendor-neutral comparison and a phased migration plan.',
         ],
+        link: { label: '3scale migration assessment', href: '/services/3scale-migration/' },
       },
       { heading: 'When OpenShift is not the answer', paragraphs: ['OpenShift is a strong choice for organisations that need a supported, secure, enterprise-grade Kubernetes platform. It is not always the right one. If your needs are better met by a managed cloud service or a simpler setup, I will say so in the assessment.'] },
     ],
@@ -106,10 +120,10 @@ export const SERVICES: Service[] = [
     name: 'Platform Engineering',
     eyebrow: 'Services · Platform Engineering',
     h1: 'An internal platform your teams choose to use.',
-    lead: 'A platform is only valuable if delivery teams adopt it. I help organisations design internal developer platforms with clear golden paths, real self-service and an operating model that lasts after the consultants leave.',
+    lead: 'A platform is only valuable if delivery teams adopt it. As a platform engineering consultant and architect, I help organisations design internal developer platforms with clear golden paths, real self-service and an operating model that lasts after the consultants leave.',
     cardSummary: 'A platform your teams choose to use: golden paths, self-service and clear ownership between platform and product teams.',
-    metaTitle: 'Platform Engineering Consulting',
-    metaDescription: 'Internal developer platforms teams choose to use: golden paths, self-service, integrated tooling and a clear operating model.',
+    metaTitle: 'Platform Engineering Consultant and Architect',
+    metaDescription: 'Design an internal developer platform your teams choose to use: golden paths, self-service, integrated CI/CD and a clear operating model.',
     primaryCta: bookCall,
     audience: [
       'Engineering leaders whose platform exists, but whose teams still raise tickets for routine work.',
@@ -137,10 +151,10 @@ export const SERVICES: Service[] = [
     name: 'DevSecOps and Software Supply Chain Security',
     eyebrow: 'Services · DevSecOps',
     h1: 'Know what is in your software, and control what gets in.',
-    lead: 'I design and implement DevSecOps practices that build security into delivery: from the open source dependencies your developers pull in, through code quality gates, to the container images you run in production.',
+    lead: 'As a DevSecOps consultant, I design and implement practices that build security into delivery: from the open source dependencies your developers pull in, through code quality gates, to the container images you run in production.',
     cardSummary: 'Security built into delivery: dependency governance, quality gates, image controls and software bills of materials.',
-    metaTitle: 'DevSecOps and Supply Chain Security',
-    metaDescription: 'Open source governance, repository firewalls, quality gates, image controls and SBOMs, built into your delivery pipeline.',
+    metaTitle: 'DevSecOps Consultant, Supply Chain Security',
+    metaDescription: 'DevSecOps consulting for regulated and public-sector teams: open source governance, SBOMs, repository firewalls, quality gates and image controls.',
     primaryCta: bookCall,
     sections: [
       { heading: 'Why it matters now', paragraphs: ['The EU Cyber Resilience Act, NIS2 and DORA are making software supply chain controls a board-level topic. Organisations are being asked to show what is in their software, where it came from and how vulnerabilities are handled. I help you put the engineering controls in place. I am not a legal or compliance adviser, and I work alongside yours.'] },
@@ -203,10 +217,98 @@ export const SERVICES: Service[] = [
   },
 ];
 
+/** Fixed-scope offers with their own page. They sit under OpenShift, not among the four main services. */
+export const FIXED_SCOPE_SERVICES: Service[] = [
+  {
+    slug: 'openshift-architecture-assessment',
+    path: '/services/openshift-architecture-assessment/',
+    name: 'OpenShift Architecture Assessment',
+    eyebrow: 'Fixed scope · OpenShift',
+    h1: 'An OpenShift architecture assessment with a clear end point.',
+    lead: 'A fixed-scope review of your current or planned Red Hat OpenShift platform. You receive a written report, a briefing for your team and a prioritised, costed roadmap, from the architect who did the analysis.',
+    cardSummary: 'A fixed-scope review of your current or planned platform, ending in a written report and a prioritised, costed roadmap.',
+    metaTitle: 'OpenShift Architecture Assessment, Fixed Scope',
+    metaDescription: 'A fixed-scope review of your OpenShift platform: 5 to 8 days covering design, security, GitOps and operations, with a written report and costed roadmap.',
+    primaryCta: { label: 'Request an assessment', href: '/contact/?enquiry=assessment' },
+    audience: [
+      'Heads of platform who want a second opinion before they scale.',
+      'Teams that have inherited a platform and need to know what they have.',
+      'Organisations planning a first OpenShift platform that want the design checked before they build.',
+      'Red Hat partners and consultancies that need a senior architect’s review for a client.',
+    ],
+    problemsHeading: 'Questions it answers',
+    problems: [
+      'Will this design still work with more teams and more clusters?',
+      'What would an auditor ask that we cannot answer today?',
+      'Which problems should we fix first, and what can wait?',
+      'Is OpenShift the right platform for what we need?',
+    ],
+    offersHeading: 'What the assessment covers',
+    offers: [
+      { title: 'Cluster design', body: 'Topology, sizing, networking and storage, and how the platform behaves when something fails.' },
+      { title: 'Multi-cluster management', body: 'How clusters are created, grouped, governed and upgraded, and whether you need as many as you have.' },
+      { title: 'GitOps', body: 'How much of the platform is defined in Git, how changes are promoted and how drift is handled.' },
+      { title: 'Security', body: 'Workload permissions, network policy, image controls and secrets.' },
+      { title: 'Identity and access', body: 'How people and services sign in, who can do what, and how access is reviewed.' },
+      { title: 'Day-2 operations', body: 'Upgrades, backup and restore, monitoring, capacity and the knowledge your team needs to run it.' },
+    ],
+    process: [
+      { title: 'Agree the scope', body: 'A 30-minute call, then a short written scope with a fixed quote or day rate.' },
+      { title: 'Analyse', body: 'Working sessions with your platform and security teams, and a review of the design and configuration.' },
+      { title: 'Report and brief', body: 'A written report, a briefing for your team and one round of revisions with you.' },
+    ],
+    sections: [
+      { heading: 'Time and effort', paragraphs: ['It takes 5 to 8 days of my time, spread over three to four weeks, provided the relevant teams are available to meet. Most of that time goes on analysis. The rest goes on the report, the briefing and one round of revisions.'] },
+      { heading: 'What the report contains', paragraphs: ['A summary for decision makers, the findings in each area with their risk and priority, and a costed roadmap that you can fund in stages. It is written so that your own team, or another supplier, can act on it without me.'] },
+      { heading: 'What is not included', paragraphs: ['The assessment does not include building or changing the platform, penetration testing or formal compliance certification. If you want help with the changes afterwards, we agree that separately.'] },
+    ],
+    relatedCaseStudies: ['enterprise-openshift-platform'],
+    closingHeading: 'Want to know where your platform stands? Let’s agree a scope.',
+  },
+  {
+    // Deliberately has no related case study: do not link this page to the API management case study.
+    slug: '3scale-migration',
+    path: '/services/3scale-migration/',
+    name: '3scale Migration Assessment',
+    eyebrow: 'Fixed scope · API management',
+    h1: 'Plan your move off 3scale before support ends.',
+    lead: 'Red Hat is retiring 3scale API Management. I offer a short, fixed-scope assessment that shows what you have, compares the options and gives you a phased 3scale migration plan.',
+    cardSummary: 'An inventory of your APIs, a vendor-neutral comparison of the options and a phased plan for moving off 3scale.',
+    metaTitle: '3scale Migration Assessment and Planning',
+    metaDescription: '3scale maintenance support ends on 31 December 2027. Get an API inventory, a vendor-neutral comparison and a phased migration plan in 4 to 6 days.',
+    primaryCta: { label: 'Request a migration assessment', href: '/contact/?enquiry=migration' },
+    audience: [
+      'API platform owners running 3scale, hosted or self-managed.',
+      'Integration and enterprise architects choosing a replacement.',
+      'Heads of platform who need a budget and a timeline for the move.',
+    ],
+    problemsHeading: 'The dates that matter',
+    problems: [
+      '30 June 2027: the hosted service closes.',
+      '31 December 2027: maintenance support ends for self-managed installations.',
+      'End of 2030: paid extended support for self-managed installations ends.',
+    ],
+    offersHeading: 'What you receive',
+    offers: [
+      { title: 'An inventory', body: 'Your APIs, policies and consumers, including the ones nobody has looked at for a while.' },
+      { title: 'A vendor-neutral comparison', body: 'The replacement options assessed against your requirements, not against a feature list.' },
+      { title: 'A phased migration plan', body: 'The order of work, with the risks and effort of each step.' },
+    ],
+    sections: [
+      { heading: 'Why start early', paragraphs: ['The dates sound further away than they are, because every team that publishes or consumes your APIs has to move and test.'] },
+      { heading: 'Time and effort', paragraphs: ['It takes 4 to 6 days of my time, including one round of revisions, provided the relevant teams are available.'] },
+      { heading: 'How I compare the options', paragraphs: ['I have eight years of hands-on experience with Traefik, one of the common replacement options. I still assess every option against your requirements rather than starting from a preferred product.'] },
+    ],
+    relatedCaseStudies: [],
+    closingHeading: 'Running 3scale? Start with a plan.',
+  },
+];
+
 export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: 'modern-engineering-programme',
     title: 'A modern engineering programme',
+    metaTitle: 'Platform Engineering Case Study, Public Sector',
     summary: 'Bringing separate enterprise engineering products together into one integrated, governed engineering capability.',
     metaDescription: 'Integrating container platform, CI/CD, code quality, artefact management and security scanning into one engineering capability.',
     context: 'Delivery teams in a large public sector organisation used a range of tools for source control, pipelines, code quality, artefact management and security scanning, adopted at different times by different teams.',
@@ -224,6 +326,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: 'enterprise-openshift-platform',
     title: 'Building an enterprise OpenShift platform',
+    metaTitle: 'OpenShift Case Study: Enterprise Platform Build',
     summary: 'Introducing Red Hat OpenShift as the container platform for a large public sector organisation.',
     metaDescription: 'How a large public sector organisation introduced Red Hat OpenShift as its enterprise container platform, with automated build and deployment.',
     context: 'A large public sector organisation running applications on virtual machines needed a supported, secure platform for modern applications.',
@@ -242,6 +345,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: 'enterprise-devsecops',
     title: 'Enterprise DevSecOps implementation',
+    metaTitle: 'DevSecOps Case Study: Open Source Governance',
     summary: 'Controlling open source risk at the point it enters the organisation.',
     metaDescription: 'Open source governance and a repository firewall that stop vulnerable and malicious packages before they reach developers.',
     context: 'Critical public-sector systems depended on a large and growing number of open source packages.',
@@ -260,6 +364,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: 'api-management',
     title: 'API management at enterprise scale',
+    metaTitle: 'API Management Case Study, Public Sector',
     summary: 'Making APIs the backbone of a public-sector organisation’s digital services.',
     metaDescription: 'An API-first strategy, a dedicated API team and organisation-wide governance for a large public sector organisation.',
     context: 'Siloed systems and limited integration made it hard for a large public sector organisation to build new digital services, including mobile services for frontline staff.',
@@ -278,6 +383,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: 'ci-cd-modernisation',
     title: 'CI/CD modernisation',
+    metaTitle: 'Enterprise CI/CD Case Study: OpenShift and VMs',
     summary: 'Automated, consistent releases across containers, virtual machines and mobile.',
     metaDescription: 'Automated pipelines deploying to OpenShift, virtual machines and managed mobile devices, with one view of what is released where.',
     context: 'Applications were deployed to a mix of targets: a container platform, virtual machines and managed mobile devices.',
@@ -300,7 +406,7 @@ export const HOME_FEATURED_CASE_STUDIES = ['modern-engineering-programme', 'ente
 export const CAPABILITY_LAYERS = [
   { label: 'Developer experience', items: ['Golden paths', 'Self-service templates', '3scale API management'] },
   { label: 'Delivery and GitOps', items: ['Argo CD', 'Tekton', 'Azure DevOps', 'Ansible'] },
-  { label: 'Software supply chain', items: ['Nexus Lifecycle and Firewall', 'Nexus Repository', 'SonarQube', 'Quay', 'SBOM'] },
+  { label: 'Software supply chain', items: ['Open source governance', 'Repository firewall', 'Artefact repositories', 'SonarQube', 'Quay', 'SBOM'] },
   { label: 'Platform', items: ['Red Hat OpenShift', 'Advanced Cluster Management', 'Multi-cluster design'] },
   { label: 'Identity and observability', items: ['Keycloak', 'Active Directory', 'Elastic', 'OpenTelemetry'] },
 ];
@@ -316,6 +422,6 @@ export const PROFILE = {
   registeredOffice: 'Tai Mo Shan, 718 Howth Road, Raheny, Dublin 5, D05 P2C5, Ireland',
 };
 
-export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug);
+export const getService = (slug: string) => [...SERVICES, ...FIXED_SCOPE_SERVICES].find((s) => s.slug === slug);
 export const getCaseStudy = (slug: string) => CASE_STUDIES.find((c) => c.slug === slug);
 export const getProgrammeParts = (slug: string) => CASE_STUDIES.filter((c) => c.partOf === slug);

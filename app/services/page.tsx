@@ -4,11 +4,12 @@ import ServiceCards from '../_components/sections/ServiceCards';
 import EngagementSteps from '../_components/sections/EngagementSteps';
 import CtaBand from '../_components/sections/CtaBand';
 import SectionHeader from '../_components/ui/SectionHeader';
+import OfferCards from '../_components/sections/OfferCards';
 import { pageMetadata } from '../_lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Services',
-  description: 'OpenShift architecture, platform engineering, DevSecOps and enterprise architecture consulting, led directly by a Principal Architect.',
+  title: 'OpenShift, Platform and DevSecOps Consulting',
+  description: 'Four specialist services: OpenShift architecture, platform engineering, DevSecOps and enterprise architecture, led directly by a Principal Architect.',
   path: '/services/',
 });
 
@@ -23,6 +24,12 @@ export default function ServicesPage() {
       />
       <section className="section bg-paper" aria-label="Services">
         <div className="container-x"><ServiceCards /></div>
+      </section>
+      <section className="section bg-paper pt-0 lg:pt-0" aria-labelledby="fixed-title">
+        <div className="container-x">
+          <h2 id="fixed-title" className="t-h2 text-text">Fixed-scope places to start</h2>
+          <div className="mt-10"><OfferCards /></div>
+        </div>
       </section>
       <section className="section bg-white" aria-labelledby="how-title">
         <div className="container-x">

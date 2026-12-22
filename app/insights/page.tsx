@@ -6,8 +6,8 @@ import { pageMetadata } from '../_lib/seo';
 
 // Not linked from the navigation and kept out of the sitemap until at least three articles exist.
 export const metadata: Metadata = pageMetadata({
-  title: 'Insights on Platform Architecture',
-  description: 'Practical articles on OpenShift, platform engineering and software supply chain security, from real delivery work.',
+  title: 'OpenShift and Platform Engineering Articles',
+  description: 'Practical articles on OpenShift architecture, multi-cluster management, GitOps, developer platforms and software supply chain security.',
   path: '/insights/',
   noindex: true,
 });

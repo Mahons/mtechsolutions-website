@@ -1,19 +1,22 @@
 import type { MetadataRoute } from 'next';
-import { CASE_STUDIES, SERVICES } from './_lib/content';
-import { absoluteUrl } from './_lib/site';
+import { CASE_STUDIES, FIXED_SCOPE_SERVICES, SERVICES } from './_lib/content';
+import { SITE, absoluteUrl } from './_lib/site';
 
 export const dynamic = 'force-static';
 
+/** Pages whose content changed significantly after launch, for example { '/about/': '2027-02-23' }. */
+const UPDATED: Record<string, string> = {};
+
 // Insights, privacy and legacy redirect pages are deliberately left out.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths: { path: string; priority: number }[] = [
-    { path: '/', priority: 1 },
-    { path: '/services/', priority: 0.9 },
-    ...SERVICES.map((s) => ({ path: s.path, priority: 0.9 })),
-    { path: '/case-studies/', priority: 0.7 },
-    ...CASE_STUDIES.map((c) => ({ path: `/case-studies/${c.slug}/`, priority: 0.6 })),
-    { path: '/about/', priority: 0.7 },
-    { path: '/contact/', priority: 0.8 },
+  const paths = [
+    '/',
+    '/services/',
+    ...[...SERVICES, ...FIXED_SCOPE_SERVICES].map((s) => s.path),
+    '/case-studies/',
+    ...CASE_STUDIES.map((c) => `/case-studies/${c.slug}/`),
+    '/about/',
+    '/contact/',
   ];
-  return paths.map(({ path, priority }) => ({ url: absoluteUrl(path), changeFrequency: 'monthly', priority }));
+  return paths.map((path) => ({ url: absoluteUrl(path), lastModified: UPDATED[path] ?? SITE.published }));
 }

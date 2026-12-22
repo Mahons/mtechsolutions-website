@@ -9,7 +9,7 @@ import Rich from '../../_components/ui/Rich';
 import JsonLd from '../../_components/seo/JsonLd';
 import { CASE_STUDIES, getCaseStudy, getProgrammeParts, getService } from '../../_lib/content';
 import { SITE, absoluteUrl } from '../../_lib/site';
-import { pageMetadata } from '../../_lib/seo';
+import { authorRef, pageMetadata } from '../../_lib/seo';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => CASE_STUDIES.map((c) => ({ slug: c.slug }));
@@ -19,7 +19,7 @@ type Params = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const c = getCaseStudy((await params).slug);
   if (!c) return {};
-  return pageMetadata({ title: `Case study: ${c.title}`, description: c.metaDescription, path: `/case-studies/${c.slug}/`, type: 'article' });
+  return pageMetadata({ title: c.metaTitle, description: c.metaDescription, path: `/case-studies/${c.slug}/`, type: 'article' });
 }
 
 export default async function CaseStudyPage({ params }: Params) {
@@ -102,6 +102,10 @@ export default async function CaseStudyPage({ params }: Params) {
                   </li>
                 ))}
               </ul>
+              <p className="t-eyebrow mt-7 text-text-subtle">Architect</p>
+              <Link href="/about/" className="link-arrow mt-3 text-brand-600">
+                Stephen Mahon <Icon name="arrow-right" className="h-4 w-4 shrink-0" />
+              </Link>
             </div>
           </aside>
         </div>
@@ -130,7 +134,9 @@ export default async function CaseStudyPage({ params }: Params) {
           url: absoluteUrl(path),
           mainEntityOfPage: absoluteUrl(path),
           image: absoluteUrl('/og-image.png'),
-          author: { '@id': `${SITE.url}/about/#stephen-mahon` },
+          author: authorRef,
+          datePublished: SITE.published,
+          dateModified: SITE.published,
           publisher: { '@id': `${SITE.url}/#organisation` },
           about: c.tags,
           ...(programme ? { isPartOf: { '@type': 'Article', headline: programme.title, url: absoluteUrl(`/case-studies/${programme.slug}/`) } } : {}),

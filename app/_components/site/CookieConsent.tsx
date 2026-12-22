@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import Script from 'next/script';
 import { useEffect, useRef, useState } from 'react';
+import { trackEvent } from '../../_lib/analytics';
 import { SITE } from '../../_lib/site';
 
 /**
@@ -74,6 +75,18 @@ export default function CookieConsent() {
     if (open && choice !== null) firstButton.current?.focus();
   }, [open, choice]);
 
+  // Count clicks on Calendly and email links, only for visitors who accepted analytics.
+  useEffect(() => {
+    if (choice !== 'granted') return;
+    const onClick = (e: MouseEvent) => {
+      const href = (e.target as Element | null)?.closest?.('a')?.getAttribute('href') ?? '';
+      if (href.startsWith(SITE.calendly)) trackEvent('calendly_click');
+      else if (href.startsWith('mailto:')) trackEvent('email_click');
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, [choice]);
+
   const decide = (next: Choice) => {
     const wasGranted = choice === 'granted';
     saveChoice(next);
@@ -106,8 +119,8 @@ gtag('config', '${SITE.gaId}');`}
         >
           <div className="container-x flex flex-col gap-4 py-5 md:flex-row md:items-center md:justify-between md:gap-8">
             <p className="t-small max-w-2xl text-fg-muted">
-              <span className="font-semibold text-fg">Can I use analytics cookies?</span> I use Google Analytics to see how many people visit and which
-              pages they read. It only runs if you accept. <Link href="/privacy/" className="underline underline-offset-2 hover:text-fg">Privacy notice</Link>
+              <span className="font-semibold text-fg">Can I use analytics cookies?</span> I use Google Analytics to see how many people visit, which
+              pages they read and whether they get in touch. It only runs if you accept. <Link href="/privacy/" className="underline underline-offset-2 hover:text-fg">Privacy notice</Link>
             </p>
             <div className="grid shrink-0 grid-cols-2 gap-3">
               <button ref={firstButton} type="button" className="btn btn-sm btn-secondary-dark" onClick={() => decide('denied')}>

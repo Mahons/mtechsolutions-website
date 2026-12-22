@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { trackEvent } from '../../_lib/analytics';
 import { SITE } from '../../_lib/site';
 
 /**
@@ -18,7 +19,7 @@ export default function CalendlyEmbed() {
         <div className="flex flex-col items-start gap-4 p-7">
           <p className="t-body text-text-muted">Pick a time for a 30-minute call. The booking calendar is provided by Calendly.</p>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <button type="button" className="btn btn-primary" onClick={() => setState('loading')}>Show available times</button>
+            <button type="button" className="btn btn-primary" onClick={() => { trackEvent('calendly_click'); setState('loading'); }}>Show available times</button>
             <a href={SITE.calendly} target="_blank" rel="noopener noreferrer" className="btn btn-secondary-light">
               Open Calendly<span className="sr-only"> (opens in a new tab)</span>
             </a>

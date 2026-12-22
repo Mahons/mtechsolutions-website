@@ -12,10 +12,11 @@ import EngagementSteps from './_components/sections/EngagementSteps';
 import CtaBand from './_components/sections/CtaBand';
 import { CASE_STUDIES, HOME_FEATURED_CASE_STUDIES, PROFILE } from './_lib/content';
 import { SITE } from './_lib/site';
-import { pageMetadata } from './_lib/seo';
+import JsonLd from './_components/seo/JsonLd';
+import { pageMetadata, websiteSchema } from './_lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  description: 'Pragmatic platform architecture, specialising in Red Hat OpenShift. Principal-led consulting for enterprise and public-sector organisations. Dublin.',
+  description: 'Red Hat OpenShift consultant and platform architect in Dublin. Assessments, design and advisory for teams in Ireland, the UK, Europe and worldwide.',
   path: '/',
 });
 
@@ -37,7 +38,7 @@ export default function HomePage() {
             <p className="t-eyebrow text-brand-300">Principal-led technology architecture · Dublin</p>
             <h1 id="hero-title" className="t-display mt-5 max-w-[18ch]">Pragmatic platform architecture, specialising in Red Hat OpenShift.</h1>
             <p className="t-lead mt-6 max-w-[38rem] text-fg-muted">
-              I help enterprise and public-sector organisations design, build and secure the platforms their engineering teams depend on, from the first OpenShift cluster to a governed, self-service engineering capability.
+              I am an OpenShift consultant and Kubernetes platform architect. I help enterprise and public-sector organisations design, build and secure the platforms their engineering teams depend on, from the first OpenShift cluster to a governed, self-service engineering capability.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href={SITE.calendly} size="lg" icon="calendar">Book a 30-minute architecture call</ButtonLink>
@@ -71,7 +72,7 @@ export default function HomePage() {
                     </div>
                   ))}
                 </dl>
-                <Link href="/services/openshift/" className="link-arrow mt-6 text-brand-300 hover:text-fg">
+                <Link href="/services/openshift-architecture-assessment/" className="link-arrow mt-6 text-brand-300 hover:text-fg">
                   About the assessment <Icon name="arrow-right" className="h-4 w-4" />
                 </Link>
               </div>
@@ -164,13 +165,14 @@ export default function HomePage() {
           <p className="t-eyebrow text-brand-600">About</p>
           <h2 id="about-title" className="t-h2 mt-4 text-text">Stephen Mahon, Principal Architect.</h2>
           <p className="t-lead mt-6 text-text-muted">
-            I have spent 25 years in technology, nearly 20 of them delivering enterprise systems for a large public sector organisation. I work as a pragmatic architect: the simplest design that will survive audit, scale and the team that has to run it.
+            I have spent 25 years in technology, nearly 20 of them delivering enterprise systems for a large public sector organisation. I work as a pragmatic architect: the simplest design that will survive audit, scale and the team that has to run it. I am based in Dublin and work with clients in Ireland, the UK, across Europe and worldwide.
           </p>
           <ButtonLink href="/about/" variant="arrow" className="mt-8 text-brand-600">More about me</ButtonLink>
         </div>
       </section>
 
       <CtaBand heading="Planning, scaling or rescuing an OpenShift platform? Let’s talk it through." />
+      <JsonLd data={websiteSchema} />
     </>
   );
 }

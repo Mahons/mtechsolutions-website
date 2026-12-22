@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Logo from '../ui/Logo';
 import CookieSettingsButton from './CookieSettingsButton';
 import { PROFILE } from '../../_lib/content';
-import { SERVICE_NAV, SITE } from '../../_lib/site';
+import { OFFER_NAV, SERVICE_NAV, SITE } from '../../_lib/site';
 
 export default function Footer() {
   return (
@@ -16,7 +16,7 @@ export default function Footer() {
         <nav className="lg:col-span-3" aria-labelledby="footer-services">
           <h2 id="footer-services" className="t-eyebrow text-fg-subtle">Services</h2>
           <ul className="mt-4 space-y-2.5">
-            {SERVICE_NAV.map((s) => (
+            {[...SERVICE_NAV, ...OFFER_NAV].map((s) => (
               <li key={s.href}><Link href={s.href} className="t-small hover:text-fg">{s.label}</Link></li>
             ))}
           </ul>

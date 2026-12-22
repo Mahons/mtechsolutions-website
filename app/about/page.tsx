@@ -8,11 +8,11 @@ import Rich from '../_components/ui/Rich';
 import JsonLd from '../_components/seo/JsonLd';
 import { AWARDS, PROFILE } from '../_lib/content';
 import { SITE } from '../_lib/site';
-import { pageMetadata, personSchema } from '../_lib/seo';
+import { pageMetadata, profileSchema } from '../_lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'About Stephen Mahon, Principal Architect',
-  description: '25 years in technology, nearly 20 delivering enterprise systems for a large public sector organisation. Two-time overall eGovernment Award winner.',
+  title: 'Stephen Mahon, OpenShift and Kubernetes Architect',
+  description: 'Stephen Mahon is a platform architect in Dublin with 25 years in technology, specialising in OpenShift, Kubernetes platforms and DevSecOps.',
   path: '/about/',
   type: 'profile',
 });
@@ -36,7 +36,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About"
         title="Stephen Mahon, Principal Architect."
-        lead="I am a Principal Software Architect with around 25 years in technology. For nearly 20 of those years I have designed and delivered enterprise solutions for a large public sector organisation, an environment where security, audit and long-lived systems are part of every decision."
+        lead="I am a Principal Software Architect with around 25 years in technology, specialising in OpenShift and Kubernetes platforms. For nearly 20 of those years I have designed and delivered enterprise solutions for a large public sector organisation, an environment where security, audit and long-lived systems are part of every decision."
         crumbs={[{ name: 'About', path: '/about/' }]}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
@@ -100,7 +100,7 @@ export default function AboutPage() {
             <div>
               <h2 className="t-h3 text-text">MTechSolutions</h2>
               <p className="t-body mt-4 text-text-muted">
-                <Rich text={`MTechSolutions is the trading name of my consulting company, ${SITE.legalName}, established in 2007 and registered in Ireland, ${PROFILE.companyNumber}. It is a Red Hat Ready Partner. I work with clients directly and through delivery partners and Red Hat partners, remotely with clients worldwide and on site in Ireland.`} />
+                <Rich text={`MTechSolutions is the trading name of my consulting company, ${SITE.legalName}, established in 2007 and registered in Ireland, ${PROFILE.companyNumber}. It is a Red Hat Ready Partner. I work with clients directly and through delivery partners and Red Hat partners, on site in Ireland and remotely with clients in the UK, across Europe and worldwide.`} />
               </p>
             </div>
             <div>
@@ -118,7 +118,7 @@ export default function AboutPage() {
       </section>
 
       <CtaBand heading="Want a second opinion on your platform? Let’s talk." />
-      <JsonLd data={personSchema} />
+      <JsonLd data={profileSchema} />
     </>
   );
 }

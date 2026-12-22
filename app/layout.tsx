@@ -15,8 +15,8 @@ const code = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variab
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: `OpenShift Platform Architecture Consultant | ${SITE.name}`, template: `%s | ${SITE.name}` },
-  description: 'Pragmatic platform architecture, specialising in Red Hat OpenShift. Principal-led consulting for enterprise and public-sector organisations. Dublin.',
+  title: { default: `OpenShift Consultant and Platform Architect | ${SITE.name}`, template: `%s | ${SITE.name}` },
+  description: 'Red Hat OpenShift consultant and platform architect in Dublin. Assessments, design and advisory for teams in Ireland, the UK, Europe and worldwide.',
   applicationName: SITE.name,
   authors: [{ name: 'Stephen Mahon', url: `${SITE.url}/about/` }],
   icons: { icon: '/favicon.png', apple: '/favicon.png' },

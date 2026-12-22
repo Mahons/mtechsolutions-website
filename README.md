@@ -31,6 +31,7 @@ The site is static, so the form needs a form service to deliver messages.
 
 - The contact form posts to a Formspark form (`formEndpoint` in `app/_lib/site.ts`), which emails each enquiry on. Spam filtering and deleting old submissions are set in the Formspark dashboard. `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT` overrides the endpoint at build time; set it to an empty string to fall back to opening the visitor's email app.
 - Without it, submitting opens the visitor's email app with the message filled in, so the form always works.
+- The form, Calendly and email links are counted as `generate_lead`, `calendly_click` and `email_click` in Google Analytics, only for visitors who accept analytics cookies.
 - Built-in spam checks: a hidden honeypot field and a 3-second minimum before submitting.
 
 ## Where things live

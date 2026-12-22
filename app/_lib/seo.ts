@@ -32,10 +32,28 @@ export function pageMetadata({ title, description, path, noindex, type = 'websit
   };
 }
 
-/** The business, as schema.org ProfessionalService. Only facts stated on the site. */
+/** Stephen as author or founder, with enough detail to stand alone on pages without the full Person data. */
+export const authorRef = {
+  '@type': 'Person',
+  '@id': `${SITE.url}/about/#stephen-mahon`,
+  name: 'Stephen Mahon',
+  url: absoluteUrl('/about/'),
+};
+
+/** Tells Google which site name to show. Home page only. */
+export const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE.url}/#website`,
+  name: SITE.name,
+  url: `${SITE.url}/`,
+  publisher: { '@id': `${SITE.url}/#organisation` },
+};
+
+/** The business, as a schema.org Organization. Only facts stated on the site. */
 export const organisationSchema = {
   '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
+  '@type': 'Organization',
   '@id': `${SITE.url}/#organisation`,
   name: SITE.name,
   legalName: SITE.legalName,
@@ -48,17 +66,17 @@ export const organisationSchema = {
   description: SITE.tagline,
   address: { '@type': 'PostalAddress', addressLocality: 'Dublin', addressCountry: 'IE' },
   areaServed: 'Worldwide',
-  founder: { '@id': `${SITE.url}/about/#stephen-mahon` },
+  founder: authorRef,
   sameAs: [SITE.linkedinCompany],
   knowsAbout: ['Red Hat OpenShift', 'Platform engineering', 'DevSecOps', 'Software supply chain security', 'Enterprise architecture'],
 };
 
-export const personSchema = {
-  '@context': 'https://schema.org',
+const personSchema = {
   '@type': 'Person',
   '@id': `${SITE.url}/about/#stephen-mahon`,
   name: 'Stephen Mahon',
   jobTitle: 'Principal Architect',
+  knowsAbout: ['Red Hat OpenShift', 'Kubernetes', 'Platform engineering', 'DevSecOps', 'Enterprise architecture'],
   url: absoluteUrl('/about/'),
   worksFor: { '@id': `${SITE.url}/#organisation` },
   sameAs: [SITE.linkedinPerson],
@@ -66,4 +84,12 @@ export const personSchema = {
     'Overall winner, Ireland eGovernment Awards 2017 (eVetting)',
     'Overall winner, Ireland eGovernment Awards 2011 (Criminal Justice Integration)',
   ],
+};
+
+/** The About page, as a profile of one person. */
+export const profileSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: absoluteUrl('/about/'),
+  mainEntity: personSchema,
 };

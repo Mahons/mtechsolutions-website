@@ -8,7 +8,7 @@ const PROGRAMME = 'modern-engineering-programme';
 import { pageMetadata } from '../_lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Platform and DevSecOps Case Studies',
+  title: 'OpenShift and Platform Engineering Case Studies',
   description: 'OpenShift, platform engineering, DevSecOps, API management and CI/CD work delivered in a security-critical public-sector environment.',
   path: '/case-studies/',
 });

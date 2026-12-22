@@ -14,6 +14,9 @@ export const SITE = {
   // Formspark form "Website enquiries". The ID is public by design: it only accepts submissions.
   formEndpoint: 'https://submit-form.com/ahPuvbegv',
   locale: 'en_IE',
+  // Launch date of this version of the site: the publish date in structured data and the
+  // default last-modified date in the sitemap. Change it if the launch moves.
+  published: '2027-01-07',
 } as const;
 
 export type NavItem = { href: string; label: string; children?: NavItem[] };
@@ -23,6 +26,12 @@ export const SERVICE_NAV: NavItem[] = [
   { href: '/services/platform-engineering/', label: 'Platform Engineering' },
   { href: '/services/devsecops/', label: 'DevSecOps and Supply Chain Security' },
   { href: '/services/enterprise-architecture/', label: 'Enterprise Architecture' },
+];
+
+/** Fixed-scope offers, linked from the footer. */
+export const OFFER_NAV: NavItem[] = [
+  { href: '/services/openshift-architecture-assessment/', label: 'OpenShift Architecture Assessment' },
+  { href: '/services/3scale-migration/', label: '3scale Migration Assessment' },
 ];
 
 export const MAIN_NAV: NavItem[] = [
