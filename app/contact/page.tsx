@@ -18,7 +18,7 @@ export const metadata: Metadata = pageMetadata({
 
 const NEXT_STEPS = [
   { title: 'A 30-minute call', body: 'We talk through your platform, your constraints and what you need.' },
-  { title: 'A short written scope', body: 'What I would look at, how long it would take and what you would get, sent within two working days of the call.' },
+  { title: 'A short written scope', body: 'What I would look at, how long it would take and what you would get, sent within three working days of the call.' },
   { title: 'A fixed quote or day rate', body: 'No obligation to go ahead.' },
 ];
 
