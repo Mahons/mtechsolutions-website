@@ -11,6 +11,8 @@ export const SITE = {
   linkedinCompany: 'https://www.linkedin.com/company/mtechsolutions/',
   // The ID that the live site actually loads (see GoogleAnalytics.tsx).
   gaId: 'G-JK6WYLH9WJ',
+  // Formspark form "Website enquiries". The ID is public by design: it only accepts submissions.
+  formEndpoint: 'https://submit-form.com/ahPuvbegv',
   locale: 'en_IE',
 } as const;
 

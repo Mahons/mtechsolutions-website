@@ -8,16 +8,16 @@ import { SITE } from '../../_lib/site';
 /*
  * Contact form for a static site.
  *
- * - If NEXT_PUBLIC_CONTACT_FORM_ENDPOINT is set at build time, the form POSTs JSON to it
- *   (any form backend that accepts JSON and answers 2xx, e.g. Formspree or a small serverless function).
- * - If it is not set, submitting opens the visitor's email app with the message pre-filled,
- *   so the form always works.
+ * - Submissions are POSTed as JSON to Formspark (SITE.formEndpoint), which emails them on.
+ *   NEXT_PUBLIC_CONTACT_FORM_ENDPOINT overrides it at build time (set it to an empty string
+ *   to fall back to opening the visitor's email app with the message pre-filled).
+ * - If sending fails, the visitor is shown the email address to use instead.
  *
  * Spam protection: a honeypot field, a minimum time on page before submitting, and
  * server-side protection at the endpoint (configure it there). See README.
  */
 
-const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_FORM_ENDPOINT || '';
+const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_FORM_ENDPOINT ?? SITE.formEndpoint;
 const MIN_FILL_MS = 3000;
 
 export const ENQUIRY_TYPES = [
@@ -110,12 +110,18 @@ export default function ContactForm() {
       const res = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...values, enquiry: enquiryLabel, _subject: `Website enquiry: ${enquiryLabel}` }),
+        body: JSON.stringify({
+          name: values.name,
+          email: values.email,
+          organisation: values.organisation,
+          enquiry: enquiryLabel,
+          message: values.message,
+        }),
       });
       if (!res.ok) throw new Error(`Status ${res.status}`);
       setStatus('success');
     } catch {
-      setServerError('Your message could not be sent. Please try again, or email me directly.');
+      setServerError('Sorry, your message could not be sent. Please try again, or email me directly at');
       setStatus('error');
     }
   }

@@ -29,7 +29,7 @@ To preview a build locally: `npm run build:draft && python3 -m http.server 4173 
 
 The site is static, so the form needs a form service to deliver messages.
 
-- Set `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT` at build time to any endpoint that accepts a JSON POST and answers 2xx (for example Formspree). Configure spam filtering at that service too.
+- The contact form posts to a Formspark form (`formEndpoint` in `app/_lib/site.ts`), which emails each enquiry on. Spam filtering and deleting old submissions are set in the Formspark dashboard. `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT` overrides the endpoint at build time; set it to an empty string to fall back to opening the visitor's email app.
 - Without it, submitting opens the visitor's email app with the message filled in, so the form always works.
 - Built-in spam checks: a hidden honeypot field and a 3-second minimum before submitting.
 
