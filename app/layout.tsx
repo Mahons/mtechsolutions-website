@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import GoogleAnalytics from "./components/GoogleAnalytics";
+import CookieConsent from "./components/CookieConsent";
 
 export const metadata: Metadata = {
   title: "MTechSolutions | Enterprise Architecture Consulting",
@@ -19,11 +19,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        <GoogleAnalytics />
-      </head>
       <body className="antialiased">
         {children}
+        <CookieConsent />
       </body>
     </html>
   );
