@@ -80,7 +80,11 @@ export default function HomePage() {
         </div>
         <div className="relative border-t border-ink-700">
           <ul className="container-x grid grid-cols-1 gap-y-3 py-6 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4">
+<<<<<<< HEAD
             {['25 years in technology', 'Nearly 20 years delivering for a national policing service', 'Overall winner, Ireland eGovernment Awards 2011 and 2017', 'Red Hat Ready Partner'].map((t) => (
+=======
+            {['25 years in technology', 'Nearly 20 years delivering for a large public sector organisation', 'Overall winner, Ireland eGovernment Awards 2011 and 2017', 'Red Hat Ready Partner'].map((t) => (
+>>>>>>> 57349a0bdba7cf6feeab1b47b0a3db4d7c4a93c5
               <li key={t} className="t-small flex items-start gap-3 text-fg-muted">
                 <span className="mt-2.5 h-px w-4 shrink-0 bg-brand-500" aria-hidden="true" />
                 {t}
@@ -123,7 +127,11 @@ export default function HomePage() {
       {/* Experience and credibility */}
       <section className="section bg-white" aria-labelledby="experience-title">
         <div className="container-x">
+<<<<<<< HEAD
           <SectionHeader id="experience-title" eyebrow="Experience" title="Experience from a security-critical public-sector environment." intro="For nearly 20 years I have designed and delivered enterprise systems for a national policing service, where vetting, audit, sensitive data and long-lived systems are everyday constraints." />
+=======
+          <SectionHeader id="experience-title" eyebrow="Experience" title="Experience from a security-critical public-sector environment." intro="For nearly 20 years I have designed and delivered enterprise systems for a large public sector organisation, where security, audit, sensitive data and long-lived systems are everyday constraints." />
+>>>>>>> 57349a0bdba7cf6feeab1b47b0a3db4d7c4a93c5
           <div className="mt-12 lg:mt-16"><Credentials /></div>
         </div>
       </section>
@@ -164,7 +172,11 @@ export default function HomePage() {
           <p className="t-eyebrow text-brand-600">About</p>
           <h2 id="about-title" className="t-h2 mt-4 text-text">Stephen Mahon, Principal Architect.</h2>
           <p className="t-lead mt-6 text-text-muted">
+<<<<<<< HEAD
             I have spent 25 years in technology, nearly 20 of them delivering enterprise systems for a national policing service. I work as a pragmatic architect: the simplest design that will survive audit, scale and the team that has to run it.
+=======
+            I have spent 25 years in technology, nearly 20 of them delivering enterprise systems for a large public sector organisation. I work as a pragmatic architect: the simplest design that will survive audit, scale and the team that has to run it.
+>>>>>>> 57349a0bdba7cf6feeab1b47b0a3db4d7c4a93c5
           </p>
           <ButtonLink href="/about/" variant="arrow" className="mt-8 text-brand-600">More about me</ButtonLink>
         </div>

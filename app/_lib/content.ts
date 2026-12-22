@@ -85,6 +85,17 @@ export const SERVICES: Service[] = [
     ],
     process: ENGAGEMENT_STEPS,
     sections: [
+<<<<<<< HEAD
+=======
+      {
+        heading: 'Moving off 3scale API Management',
+        paragraphs: [
+          'Red Hat is retiring 3scale API Management. The hosted service closes on 30 June 2027, and maintenance support for self-managed installations ends on 31 December 2027, with paid extended support available until the end of 2030. That is less time than it sounds, because every team that publishes or consumes your APIs has to move and test.',
+          'I offer a short, fixed-scope migration assessment: an inventory of your APIs, policies and consumers, a vendor-neutral comparison of the replacement options against your requirements, and a phased migration plan with the risks and effort of each step. About [CONFIRM: effort in days] days of my time.',
+          'I have eight years of hands-on experience with Traefik, one of the common replacement options. I still assess every option against your requirements rather than starting from a preferred product.',
+        ],
+      },
+>>>>>>> 57349a0bdba7cf6feeab1b47b0a3db4d7c4a93c5
       { heading: 'When OpenShift is not the answer', paragraphs: ['OpenShift is a strong choice for organisations that need a supported, secure, enterprise-grade Kubernetes platform. It is not always the right one. If your needs are better met by a managed cloud service or a simpler setup, I will say so in the assessment.'] },
     ],
     relatedCaseStudies: ['enterprise-openshift-platform', 'ci-cd-modernisation'],
@@ -142,8 +153,13 @@ export const SERVICES: Service[] = [
     ],
     offersHeading: 'What I help with',
     offers: [
+<<<<<<< HEAD
       { title: 'Open source governance', body: 'Policies for which components are allowed, with automated checks across every project, for example with Sonatype Nexus Lifecycle.' },
       { title: 'Repository firewall', body: 'Stopping known-malicious or non-compliant packages at the point they enter the organisation, for example with Nexus Firewall in front of your package repositories.' },
+=======
+      { title: 'Open source governance', body: 'Policies for which components are allowed, with automated checks across every project, using an open source governance platform.' },
+      { title: 'Repository firewall', body: 'Stopping known-malicious or non-compliant packages at the point they enter the organisation, with a repository firewall in front of your package repositories.' },
+>>>>>>> 57349a0bdba7cf6feeab1b47b0a3db4d7c4a93c5
       { title: 'Quality and security gates', body: 'Code analysis built into pipelines, for example with SonarQube, with thresholds teams understand and accept.' },
       { title: 'Image governance', body: 'Controlled container registries, for example Red Hat Quay, with scanning and promotion rules.' },
       { title: 'Software bills of materials (SBOMs)', body: 'Generating, storing and using SBOMs, so you can answer “are we affected?” quickly when a new vulnerability is announced.' },
@@ -197,12 +213,21 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: 'enterprise-openshift-platform',
     title: 'Building an enterprise OpenShift platform',
+<<<<<<< HEAD
     summary: 'Introducing Red Hat OpenShift as the container platform for a national policing service.',
     metaDescription: 'How a national policing service introduced Red Hat OpenShift as its enterprise container platform, with automated build and deployment.',
     context: 'A national policing service running applications on virtual machines needed a supported, secure platform for modern applications.',
     challenge: 'Deployments were largely manual and environments inconsistent, which made releases slow and hard to audit.',
     role: 'Lead architect on the client side, with the final say on architectural decisions. Each decision was recorded as an architecture decision record (ADR).',
     approach: 'Red Hat OpenShift introduced as the enterprise container platform, with automated build and deployment pipelines [CONFIRM: GitOps, a controlled image registry and identity integration, if these were part of this platform; see copy doc for tool names]. [CONFIRM: whether multi-cluster management is in place and can be mentioned]',
+=======
+    summary: 'Introducing Red Hat OpenShift as the container platform for a large public sector organisation.',
+    metaDescription: 'How a large public sector organisation introduced Red Hat OpenShift as its enterprise container platform, with automated build and deployment.',
+    context: 'A large public sector organisation running applications on virtual machines needed a supported, secure platform for modern applications.',
+    challenge: 'Deployments were largely manual and environments inconsistent, which made releases slow and hard to audit.',
+    role: 'Lead architect on the client side, with the final say on architectural decisions. Each decision was recorded as an architecture decision record (ADR).',
+    approach: 'Red Hat OpenShift introduced as the enterprise container platform. Both the platform and the applications onboarded to it are deployed through GitOps with Argo CD, with Red Hat Quay as the image registry. Red Hat Advanced Cluster Management, run from a hub cluster, manages multiple clusters. [CONFIRM: identity integration, if part of this platform]',
+>>>>>>> 57349a0bdba7cf6feeab1b47b0a3db4d7c4a93c5
     outcomes: [
       'A supported enterprise container platform in production for the organisation’s applications.',
       'Consistent, automated deployments in place of manual processes.',
@@ -217,7 +242,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: 'A modern engineering programme',
     summary: 'Bringing separate enterprise engineering products together into one integrated, governed engineering capability.',
     metaDescription: 'Integrating container platform, CI/CD, code quality, artefact management and security scanning into one engineering capability.',
+<<<<<<< HEAD
     context: 'Delivery teams in a national policing service used a range of tools for source control, pipelines, code quality, artefact management and security scanning, adopted at different times by different teams.',
+=======
+    context: 'Delivery teams in a large public sector organisation used a range of tools for source control, pipelines, code quality, artefact management and security scanning, adopted at different times by different teams.',
+>>>>>>> 57349a0bdba7cf6feeab1b47b0a3db4d7c4a93c5
     challenge: 'The tools did not work together as a whole. Standards, visibility and security controls varied from team to team.',
     role: 'I lead the programme as architect and technical lead, directing a small supplier team of engineers and a project manager.',
     approach: 'Designed an integrated engineering platform that connects the container platform, CI/CD, code quality analysis, artefact and image repositories, open source governance and identity into one supported path from code to production. Standards and shared pipeline templates give teams a consistent, secure default.',
@@ -251,6 +280,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: 'api-management',
     title: 'API management at enterprise scale',
     summary: 'Making APIs the backbone of a public-sector organisation’s digital services.',
+<<<<<<< HEAD
     metaDescription: 'An API-first strategy, a dedicated API team and organisation-wide governance for a national policing service.',
     context: 'Siloed systems and limited integration made it hard for a national policing service to build new digital services, including mobile services for frontline staff.',
     challenge: 'No organisation-wide approach to designing, securing and publishing APIs.',
@@ -259,6 +289,16 @@ export const CASE_STUDIES: CaseStudy[] = [
     outcomes: [
       'APIs became the foundation for new digital services and integrations.',
       'Frontline officers gained real-time lookups of uninsured vehicle data on mobile devices.',
+=======
+    metaDescription: 'An API-first strategy, a dedicated API team and organisation-wide governance for a large public sector organisation.',
+    context: 'Siloed systems and limited integration made it hard for a large public sector organisation to build new digital services, including mobile services for frontline staff.',
+    challenge: 'No organisation-wide approach to designing, securing and publishing APIs.',
+    role: 'Championed and led an API-first strategy. Established a dedicated API team and defined its standards and governance.',
+    approach: 'An organisation-wide API layer on an enterprise API management platform, with consistent standards and governance. One example is an integration with an external partner organisation: a daily data feed, exposed through APIs to mobile applications used by frontline staff.',
+    outcomes: [
+      'APIs became the foundation for new digital services and integrations.',
+      'Frontline staff gained real-time lookups of partner data on mobile devices.',
+>>>>>>> 57349a0bdba7cf6feeab1b47b0a3db4d7c4a93c5
       '[CONFIRM: number of APIs or consuming services, if shareable]',
     ],
     tags: ['API management', 'Integration', 'Enterprise architecture'],

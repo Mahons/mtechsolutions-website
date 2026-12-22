@@ -3,7 +3,11 @@ import { AWARDS } from '../../_lib/content';
 
 const STATS = [
   { value: '25', unit: 'years', label: 'in enterprise technology' },
+<<<<<<< HEAD
   { value: '~20', unit: 'years', label: 'delivering enterprise systems for a national policing service' },
+=======
+  { value: '~20', unit: 'years', label: 'delivering enterprise systems for a large public sector organisation' },
+>>>>>>> 57349a0bdba7cf6feeab1b47b0a3db4d7c4a93c5
   { value: '2×', unit: 'overall winner', label: 'Ireland eGovernment Awards, 2011 and 2017' },
 ];
 
