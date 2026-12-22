@@ -9,8 +9,8 @@ export default function About() {
             <h2 className="text-gray-900 mb-6">About Me</h2>
             <div className="prose prose-lg text-gray-600 space-y-4">
               <p>
-                I'm a Principal Software Architect with 25+ years experience, with the last 
-                20+ years delivering transformative technology solutions for a large
+                I'm a Principal Software Architect with 25+ years experience, nearly 20 of
+                them delivering transformative technology solutions for a large
                 public sector organisation in Ireland.
               </p>
               <p>
@@ -80,7 +80,7 @@ export default function About() {
               <h3 className="text-2xl font-bold text-gray-900 mb-6">Key Achievements</h3>
               <div className="space-y-6">
                 <div className="border-l-4 border-primary-600 pl-4">
-                  <div className="text-3xl font-bold text-primary-600 mb-1">20+ Years</div>
+                  <div className="text-3xl font-bold text-primary-600 mb-1">Nearly 20 Years</div>
                   <div className="text-gray-700">Trusted by a large public sector organisation to deliver critical solutions</div>
                 </div>
                 <div className="border-l-4 border-primary-600 pl-4">
