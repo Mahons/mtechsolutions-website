@@ -79,7 +79,7 @@ export const SERVICES: Service[] = [
     ],
     offersHeading: 'What I offer',
     offers: [
-      { title: 'OpenShift Architecture Assessment', body: 'A fixed-scope review of your current or planned platform, about [CONFIRM: 5 to 8] days of my time spread over three to four weeks. It covers cluster design, multi-cluster management, GitOps, security, identity and day-2 operations. You receive a written report, a briefing for your team and a prioritised, costed roadmap. Most clients start here.' },
+      { title: 'OpenShift Architecture Assessment', body: 'A fixed-scope review of your current or planned platform, 4 to 6 days of my time spread over three to four weeks, provided the relevant teams are available to meet. Most of that time goes on analysis; the rest on the report and the briefing. It covers cluster design, multi-cluster management, GitOps, security, identity and day-2 operations. You receive a written report, a briefing for your team and a prioritised, costed roadmap. Most clients start here.' },
       { title: 'Platform architecture and delivery', body: 'Design and build of your platform with your team: cluster topology, multi-cluster management with Advanced Cluster Management, GitOps with Argo CD, pipelines with Tekton or Azure DevOps, automation with Ansible, image management with Quay, and identity integration with Keycloak or Active Directory.' },
       { title: 'Architecture advisory', body: 'Ongoing senior input for a platform team, typically one or two days a month: design reviews, upgrade planning and decisions that are hard to reverse.' },
     ],
@@ -150,7 +150,7 @@ export const SERVICES: Service[] = [
       { title: 'Pipeline design', body: 'Bringing these controls into CI/CD so that security is a property of the delivery process, not a separate review at the end.' },
     ],
     engagements: [
-      { title: 'Supply chain review', body: 'About [CONFIRM: 5] days of my time over two to three weeks. An assessment of your current controls against good practice and your obligations, with a prioritised plan.' },
+      { title: 'Supply chain review', body: 'About 5 days of my time over two to three weeks, provided the relevant teams are available. An assessment of your current controls against good practice and your obligations, with a prioritised plan.' },
       { title: 'Design and implement', body: 'Hands-on delivery of the controls with your platform and security teams.' },
     ],
     relatedCaseStudies: ['enterprise-devsecops', 'modern-engineering-programme'],
