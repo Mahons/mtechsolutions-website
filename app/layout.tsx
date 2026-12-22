@@ -19,6 +19,8 @@ export const metadata: Metadata = {
   description: 'Red Hat OpenShift consultant and platform architect in Dublin. Assessments, design and advisory for teams in Ireland, the UK, Europe and worldwide.',
   applicationName: SITE.name,
   authors: [{ name: 'Stephen Mahon', url: `${SITE.url}/about/` }],
+  // Proves ownership to Google Search Console. Keep it: removing it ends the verification.
+  verification: { google: '2Y4JvlkdzTsDCX4Bfba0dSzNrWBH5XpxPukof8pwg7U' },
   icons: { icon: '/favicon.png', apple: '/favicon.png' },
   formatDetection: { telephone: false },
 };
