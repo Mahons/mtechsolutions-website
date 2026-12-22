@@ -22,7 +22,8 @@ export default function ServicesPage() {
         lead="OpenShift, platform engineering, DevSecOps and the architecture that connects them. Each service has a clear scope and a defined output."
         crumbs={[{ name: 'Services', path: '/services/' }]}
       />
-      <section className="section bg-paper" aria-label="Services">
+      <section className="section bg-paper" aria-labelledby="areas-title">
+        <h2 id="areas-title" className="sr-only">Service areas</h2>
         <div className="container-x"><ServiceCards /></div>
       </section>
       <section className="section bg-paper pt-0 lg:pt-0" aria-labelledby="fixed-title">

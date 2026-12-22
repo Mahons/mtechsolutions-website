@@ -53,7 +53,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section id="book" className="section scroll-mt-20 bg-paper" aria-labelledby="book-title">
+      <section id="book" className="section bg-paper" aria-labelledby="book-title">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 id="book-title" className="t-h2 text-text">Book a call</h2>
@@ -63,6 +63,11 @@ export default function ContactPage() {
             <h2 id="message-title" className="t-h2 text-text">Or send a message</h2>
             <p className="t-body mt-3 text-text-muted">I reply to every enquiry personally, within one working day.</p>
             <div className="mt-6 rounded-[10px] border border-line bg-white p-6 sm:p-7">
+              <noscript>
+                <p className="t-body mb-4 text-text">
+                  This form needs JavaScript. Please email me at <a href={`mailto:${SITE.email}`} className="font-semibold text-brand-600 underline">{SITE.email}</a> instead.
+                </p>
+              </noscript>
               <Suspense fallback={<p className="t-small text-text-muted" role="status">Loading the form…</p>}>
                 <ContactForm />
               </Suspense>

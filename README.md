@@ -52,4 +52,4 @@ Every push to `main` builds the site and deploys it to production on GitHub Page
 
 ## About
 
-MTechSolutions provides expert software architecture consulting services, led by Principal Software Architect Stephen Mahon with 25+ years of experience delivering award-winning solutions for Irish government and enterprise organisations.
+MTechSolutions provides expert software architecture consulting services, led by Principal Software Architect Stephen Mahon with around 25 years in technology, specialising in Red Hat OpenShift.

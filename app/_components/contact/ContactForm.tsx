@@ -20,6 +20,8 @@ import { SITE } from '../../_lib/site';
 
 const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_FORM_ENDPOINT ?? SITE.formEndpoint;
 const MIN_FILL_MS = 3000;
+const SEND_TIMEOUT_MS = 20000;
+const SEND_FAILED = 'Sorry, your message could not be sent. Please try again, or email me directly at';
 
 export const ENQUIRY_TYPES = [
   { value: 'assessment', label: 'OpenShift architecture assessment' },
@@ -90,9 +92,12 @@ export default function ContactForm() {
       document.getElementById(id(first))?.focus();
       return;
     }
-    // Likely a bot: pretend it worked and send nothing.
+    // Likely a bot, so send nothing. Say so rather than faking success: autofill can trip
+    // these checks, and a real person must not believe an unsent message has arrived.
     if (honeypot || tooFast) {
-      setStatus('success');
+      setServerError(SEND_FAILED);
+      setStatus('error');
+      statusRef.current?.focus();
       return;
     }
 
@@ -111,6 +116,7 @@ export default function ContactForm() {
     try {
       const res = await fetch(ENDPOINT, {
         method: 'POST',
+        signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           name: values.name,
@@ -125,7 +131,7 @@ export default function ContactForm() {
       trackEvent('generate_lead');
       setStatus('success');
     } catch {
-      setServerError('Sorry, your message could not be sent. Please try again, or email me directly at');
+      setServerError(SEND_FAILED);
       setStatus('error');
     }
   }

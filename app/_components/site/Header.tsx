@@ -12,6 +12,8 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const servicesRef = useRef<HTMLLIElement>(null);
+  const servicesButton = useRef<HTMLButtonElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   // Close menus on navigation.
   useEffect(() => {
@@ -19,10 +21,14 @@ export default function Header() {
     setServicesOpen(false);
   }, [pathname]);
 
-  // Close the services menu on Escape or a click outside it.
+  // Close the services menu on Escape (returning focus to its button) or a click outside it.
   useEffect(() => {
     if (!servicesOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setServicesOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setServicesOpen(false);
+      servicesButton.current?.focus();
+    };
     const onClick = (e: MouseEvent) => {
       if (servicesRef.current && !servicesRef.current.contains(e.target as Node)) setServicesOpen(false);
     };
@@ -34,10 +40,14 @@ export default function Header() {
     };
   }, [servicesOpen]);
 
-  // Close the mobile menu on Escape.
+  // Close the mobile menu on Escape and return focus to its button.
   useEffect(() => {
     if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuButton.current?.focus();
+    };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [menuOpen]);
@@ -52,8 +62,17 @@ export default function Header() {
         <ul className="hidden items-center gap-8 lg:flex">
           {MAIN_NAV.map((item) =>
             item.children ? (
-              <li key={item.label} ref={servicesRef} className="relative">
+              <li
+                key={item.label}
+                ref={servicesRef}
+                className="relative"
+                onBlur={(e) => {
+                  // Close when keyboard focus moves on to something outside the menu.
+                  if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setServicesOpen(false);
+                }}
+              >
                 <button
+                  ref={servicesButton}
                   type="button"
                   className={`flex items-center gap-1 text-[0.9375rem] transition-colors hover:text-fg ${pathname.startsWith('/services/') ? 'text-fg' : 'text-fg-muted'}`}
                   aria-expanded={servicesOpen}
@@ -69,6 +88,7 @@ export default function Header() {
                       <li key={c.href}>
                         <Link
                           href={c.href}
+                          onClick={() => setServicesOpen(false)}
                           aria-current={pathname === c.href ? 'page' : undefined}
                           className="block rounded-md px-3 py-2.5 text-[0.9375rem] text-fg-muted hover:bg-ink-850 hover:text-fg aria-[current=page]:text-fg"
                         >
@@ -98,6 +118,7 @@ export default function Header() {
             Book a call<span className="sr-only"> (opens in a new tab)</span>
           </a>
           <button
+            ref={menuButton}
             type="button"
             className="inline-flex h-11 w-11 items-center justify-center rounded-md text-fg lg:hidden"
             aria-expanded={menuOpen}
@@ -111,7 +132,11 @@ export default function Header() {
       </nav>
 
       {menuOpen && (
-        <div id="mobile-menu" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink-700 bg-ink-950 lg:hidden">
+        <div
+          id="mobile-menu"
+          // Links to the current page do not change the pathname, so close on any link click.
+          onClick={(e) => (e.target as Element).closest('a') && setMenuOpen(false)}
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink-700 bg-ink-950 lg:hidden">
           <ul className="container-x flex flex-col py-2">
             <li className="border-b border-ink-700 py-3">
               <Link href="/services/" className="t-eyebrow text-fg-subtle hover:text-fg">Services</Link>
