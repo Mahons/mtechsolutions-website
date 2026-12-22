@@ -16,7 +16,7 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHero eyebrow="Legal" title="Privacy notice" crumbs={[{ name: 'Privacy notice', path: '/privacy/' }]}>
-        <p className="t-small text-fg-subtle"><Rich text="[CONFIRM: privacy notice reviewed and approved, with last-updated date]" /></p>
+        <p className="t-small text-fg-subtle">Last updated 22 December 2026.</p>
       </PageHero>
       <section className="section bg-white">
         <div className="container-x prose-mts max-w-[68ch]">
