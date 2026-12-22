@@ -201,7 +201,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     metaDescription: 'How a national policing service introduced Red Hat OpenShift as its enterprise container platform, with automated build and deployment.',
     context: 'A national policing service running applications on virtual machines needed a supported, secure platform for modern applications.',
     challenge: 'Deployments were largely manual and environments inconsistent, which made releases slow and hard to audit.',
-    role: '[CONFIRM: e.g. lead architect for the platform, from selection to production]',
+    role: 'Lead architect on the client side, with the final say on architectural decisions. Each decision was recorded as an architecture decision record (ADR).',
     approach: 'Red Hat OpenShift introduced as the enterprise container platform, with automated build and deployment pipelines [CONFIRM: GitOps with Argo CD, a controlled image registry and identity integration, if these were part of this platform]. [CONFIRM: whether multi-cluster management is in place and can be mentioned]',
     outcomes: [
       'A supported enterprise container platform in production for the organisation’s applications.',
@@ -219,7 +219,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     metaDescription: 'Integrating container platform, CI/CD, code quality, artefact management and security scanning into one engineering capability.',
     context: 'Delivery teams in a national policing service used a range of tools for source control, pipelines, code quality, artefact management and security scanning, adopted at different times by different teams.',
     challenge: 'The tools did not work together as a whole. Standards, visibility and security controls varied from team to team.',
-    role: '[CONFIRM: e.g. architect and technical lead for the programme]',
+    role: 'I lead the programme as architect and technical lead, with a small team of engineers and a project manager.',
     approach: 'Designed an integrated engineering platform that connects the container platform, CI/CD, code quality analysis, artefact and image repositories, open source governance and identity into one supported path from code to production. Standards and shared pipeline templates give teams a consistent, secure default.',
     outcomes: [
       'One supported engineering path replacing separate, team-by-team tooling.',
@@ -237,7 +237,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     metaDescription: 'Open source governance and a repository firewall that stop vulnerable and malicious packages before they reach developers.',
     context: 'Critical public-sector systems depended on a large and growing number of open source packages.',
     challenge: 'Uncontrolled use of open source packages risked bringing vulnerabilities and malicious code into critical systems.',
-    role: 'Introduced and led the implementation of open source governance. [CONFIRM: wording]',
+    role: 'Introduced and led the implementation of the governance tooling across the delivery pipeline, and defined the standards it enforces, working with the relevant teams. Day-to-day management and governance then passed to the DevSecOps and security teams.',
     approach: 'Introduced Sonatype Nexus Lifecycle for open source governance, with automated scanning of all projects for known vulnerabilities. Deployed Nexus Firewall in front of external package repositories, so known-malicious packages are quarantined automatically before they reach developers.',
     outcomes: [
       'Vulnerable and malicious packages are stopped at the point of entry, not found after release.',
@@ -271,7 +271,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     metaDescription: 'Automated pipelines deploying to OpenShift, virtual machines and managed mobile devices, with one view of what is released where.',
     context: 'Applications were deployed to a mix of targets: a container platform, virtual machines and managed mobile devices.',
     challenge: 'Manual deployment processes and inconsistent environments, with little shared visibility of what was released where.',
-    role: '[CONFIRM: e.g. lead architect for the pipeline platform]',
+    role: 'Set the pipeline standards, which were peer reviewed, and built the first pipelines myself as blueprints for teams to follow.',
     approach: 'A self-hosted Azure DevOps platform with automated pipelines deploying to OpenShift, to virtual machines and to the managed Google Play store for enterprise mobile apps, with visibility of releases across all environments.',
     outcomes: [
       'Automated, repeatable deployments to every target platform.',
