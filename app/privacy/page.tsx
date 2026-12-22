@@ -24,7 +24,7 @@ export default function PrivacyPage() {
           <p><Rich text={`${SITE.legalName}, trading as ${SITE.name} (“MTechSolutions”, “I”), is registered in Ireland, ${PROFILE.companyNumber}, registered office ${PROFILE.registeredOffice}. I am the data controller for personal data collected through this website. Contact: `} /><a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
           <h2>What I collect and why</h2>
           <ul>
-            <li><strong>Enquiries.</strong> When you email me or use the contact form, I receive your name, email address, organisation (if given) and message. I use them only to reply and to discuss possible work. Legal basis: steps taken at your request before a contract, and legitimate interest in responding to business enquiries.</li>
+            <li><strong>Enquiries.</strong> When you email me or use the contact form, I receive your name, email address, organisation (if given) and message. I use them only to reply and to discuss possible work. Legal basis: steps taken at your request before a contract, and legitimate interest in responding to business enquiries. <Rich text="[CONFIRM: approve the wording that names Formspark, the contact form service]" /></li>
             <li><strong>Bookings.</strong> Calls are booked through Calendly, which processes the details you enter under its own privacy policy. The booking calendar loads only when you choose to open it.</li>
             <li><strong>Analytics.</strong> If you accept analytics cookies, this site uses Google Analytics 4 to understand how many people visit and which pages they read. Google Analytics does not load, and sets no cookies, unless you choose “Accept analytics” in the cookie banner. Legal basis: your consent.</li>
           </ul>

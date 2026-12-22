@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import PageHero from '../_components/sections/PageHero';
 import CtaBand from '../_components/sections/CtaBand';
 import ButtonLink from '../_components/ui/ButtonLink';
@@ -15,6 +16,12 @@ export const metadata: Metadata = pageMetadata({
   path: '/about/',
   type: 'profile',
 });
+
+/**
+ * Portrait for the "What I do" section. Hidden until a photo is supplied: put it in public/
+ * and set, for example, { src: '/stephen-mahon.jpg', width: 800, height: 1000 }.
+ */
+const PORTRAIT: { src: string; width: number; height: number } | null = null;
 
 const PRINCIPLES = [
   { title: 'Pragmatic', body: 'I choose the simplest design that will survive audit, scale and the team that has to run it.' },
@@ -39,8 +46,8 @@ export default function AboutPage() {
       </PageHero>
 
       <section className="section bg-white" aria-labelledby="what-title">
-        <div className="container-x grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <div className={`container-x ${PORTRAIT ? 'grid gap-12 lg:grid-cols-12' : ''}`}>
+          <div className={PORTRAIT ? 'lg:col-span-7' : undefined}>
             <p className="t-eyebrow text-brand-600">What I do</p>
             <h2 id="what-title" className="t-h2 mt-4 text-text">Where architecture meets delivery.</h2>
             <div className="t-body mt-6 max-w-[68ch] space-y-4 text-text-muted">
@@ -48,13 +55,12 @@ export default function AboutPage() {
               <p>Much of it has been about integration. Large organisations rarely lack tools. They lack a way to make a container platform, pipelines, code quality and security scanning, artefact management and identity work together as one engineering capability. I have spent years doing exactly that, in a setting where getting it wrong is not an option.</p>
             </div>
           </div>
-          <figure className="lg:col-span-4 lg:col-start-9">
-            {/* Replace with the supplied portrait (next/image, explicit width and height) once available. */}
-            <div className="flex aspect-[4/5] w-full max-w-[22rem] items-center justify-center rounded-[10px] border border-dashed border-line bg-paper" role="img" aria-label="Portrait of Stephen Mahon, to be supplied">
-              <span className="font-display text-5xl font-semibold text-text-subtle" aria-hidden="true">SM</span>
-            </div>
-            <figcaption className="t-small mt-3 text-text-subtle"><Rich text="[CONFIRM: portrait to be supplied]" /></figcaption>
-          </figure>
+          {PORTRAIT && (
+            <figure className="lg:col-span-4 lg:col-start-9">
+              <Image src={PORTRAIT.src} width={PORTRAIT.width} height={PORTRAIT.height} alt="Stephen Mahon"
+                className="aspect-[4/5] w-full max-w-[22rem] rounded-[10px] object-cover" />
+            </figure>
+          )}
         </div>
       </section>
 
