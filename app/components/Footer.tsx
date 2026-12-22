@@ -1,3 +1,5 @@
+import CookieSettingsButton from './CookieSettingsButton';
+
 export default function Footer() {
   return (
     <footer className="bg-gray-900 text-gray-300">
@@ -67,6 +69,7 @@ export default function Footer() {
 
         <div className="border-t border-gray-800 mt-12 pt-8 text-sm text-gray-400 text-center">
           <p>&copy; {new Date().getFullYear()} MTechSolutions. All rights reserved.</p>
+          <p className="mt-2"><CookieSettingsButton /></p>
         </div>
       </div>
     </footer>
