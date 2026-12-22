@@ -1,29 +1,48 @@
-import type { Metadata } from "next";
-import "./globals.css";
-import GoogleAnalytics from "./components/GoogleAnalytics";
+import type { Metadata, Viewport } from 'next';
+import { Inter, Inter_Tight, JetBrains_Mono } from 'next/font/google';
+import './globals.css';
+import Header from './_components/site/Header';
+import Footer from './_components/site/Footer';
+import GoogleAnalytics from './_components/site/GoogleAnalytics';
+import JsonLd from './_components/seo/JsonLd';
+import { SITE } from './_lib/site';
+import { organisationSchema } from './_lib/seo';
+
+// Self-hosted at build time by next/font: visitors' browsers make no requests to Google Fonts.
+const display = Inter_Tight({ subsets: ['latin'], weight: ['500', '600'], variable: '--font-display-face', display: 'swap' });
+const body = Inter({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-body-face', display: 'swap' });
+const code = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-code-face', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: "MTechSolutions | Enterprise Architecture Consulting",
-  description: "Expert enterprise architecture consulting, application modernisation, and technical leadership for government and enterprise organisations.",
-  keywords: ["enterprise architecture", "software architecture", "application modernisation", "API strategy", "technical consulting", "Ireland"],
-  icons: {
-    icon: '/favicon.png',
-    apple: '/favicon.png',
-  },
+  metadataBase: new URL(SITE.url),
+  title: { default: `OpenShift Platform Architecture Consultant | ${SITE.name}`, template: `%s | ${SITE.name}` },
+  description: 'Pragmatic platform architecture, specialising in Red Hat OpenShift. Principal-led consulting for enterprise and public-sector organisations. Dublin.',
+  applicationName: SITE.name,
+  authors: [{ name: 'Stephen Mahon', url: `${SITE.url}/about/` }],
+  icons: { icon: '/favicon.png', apple: '/favicon.png' },
+  formatDetection: { telephone: false },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: '#070B14',
+  width: 'device-width',
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <head>
+    <html lang="en-IE" className={`${display.variable} ${body.variable} ${code.variable}`}>
+      <body className="flex min-h-dvh flex-col">
+        <a href="#main" className="sr-only z-[100] rounded-md bg-white px-4 py-3 font-semibold text-text focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+          Skip to content
+        </a>
+        <Header />
+        <main id="main" className="flex-1" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer />
+        <JsonLd data={organisationSchema} />
         <GoogleAnalytics />
-      </head>
-      <body className="antialiased">
-        {children}
       </body>
     </html>
   );
