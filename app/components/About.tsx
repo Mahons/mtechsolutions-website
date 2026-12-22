@@ -10,14 +10,14 @@ export default function About() {
             <div className="prose prose-lg text-gray-600 space-y-4">
               <p>
                 I'm a Principal Software Architect with 25+ years experience, with the last 
-                18+ years at An Garda Síochána, where I've delivered transformative technology 
-                solutions for Ireland's national police service and justice sector.
+                18+ years delivering transformative technology solutions for a large
+                public sector organisation in Ireland.
               </p>
               <p>
                 My journey from Senior Developer to Principal Architect has been marked
                 by award-winning projects that have fundamentally improved how government
-                serves citizens - from reducing vetting times by 95% to building Ireland's
-                first law enforcement mobility infrastructure.
+                serves citizens - from cutting processing times by 95% to building the organisation's
+                first enterprise mobility infrastructure.
               </p>
               <p>
                 I specialise in turning complex technical challenges into elegant,
@@ -81,7 +81,7 @@ export default function About() {
               <div className="space-y-6">
                 <div className="border-l-4 border-primary-600 pl-4">
                   <div className="text-3xl font-bold text-primary-600 mb-1">18+ Years</div>
-                  <div className="text-gray-700">Trusted by An Garda Síochána to deliver critical solutions</div>
+                  <div className="text-gray-700">Trusted by a large public sector organisation to deliver critical solutions</div>
                 </div>
                 <div className="border-l-4 border-primary-600 pl-4">
                   <div className="text-3xl font-bold text-primary-600 mb-1">95%</div>

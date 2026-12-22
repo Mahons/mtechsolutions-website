@@ -2,7 +2,7 @@ export default function CaseStudies() {
   const caseStudies = [
     {
       title: "Court Services Integration",
-      client: "An Garda Síochána & Courts Service",
+      client: "Large public sector organisation, cross-agency",
       challenge: "Manual, error-prone data transfer between organisations causing delays and inefficiencies",
       solution: "Led development of automated integration solution ensuring seamless, timely data exchange between critical justice systems",
       results: [
@@ -17,7 +17,7 @@ export default function CaseStudies() {
     },
     {
       title: "eVetting Modernization",
-      client: "An Garda Síochána",
+      client: "Large public sector organisation",
       challenge: "Paper-based vetting process taking 13+ weeks, creating bottlenecks in providing national disclosures to citizens",
       solution: "Led architecture for complete digital transformation, designing a scalable electronic vetting platform with automated workflows and integration capabilities",
       results: [
@@ -30,7 +30,7 @@ export default function CaseStudies() {
     },
     {
       title: "Enterprise Mobility Infrastructure",
-      client: "An Garda Síochána",
+      client: "Large public sector organisation",
       challenge: "No mobile capability for field operations, requiring manual processes and delayed information access",
       solution: "Principal Architect for groundbreaking mobility initiative. Designed backend architecture, built and mentored teams of Android developers, UX designers, and support specialists",
       results: [
@@ -44,7 +44,7 @@ export default function CaseStudies() {
     },
     {
       title: "API-First Digital Foundation",
-      client: "An Garda Síochána",
+      client: "Large public sector organisation",
       challenge: "Siloed systems, limited integration capabilities, inability to support modern digital services",
       solution: "Championed and implemented API-first strategy. Established dedicated API team, defined standards and governance, built organisation-wide API infrastructure",
       results: [
@@ -57,15 +57,14 @@ export default function CaseStudies() {
       badge: "Strategic"
     },
     {
-      title: "MIBI Uninsured Drivers Integration",
-      client: "An Garda Síochána & Motor Insurance Bureau of Ireland",
-      challenge: "No automated access to uninsured vehicle information, requiring manual checks and creating delays during traffic enforcement operations",
-      solution: "Designed and implemented integration with MIBI to receive daily feeds of all uninsured drivers in Ireland. Built API layer to expose this data to mobile applications, enabling real-time lookups by frontline officers",
+      title: "Partner Data Integration",
+      client: "Large public sector organisation, with an external partner",
+      challenge: "No automated access to an external partner's data, requiring manual checks and creating delays for frontline staff",
+      solution: "Designed and implemented an integration with an external partner organisation to receive daily data feeds. Built an API layer to expose this data to mobile applications, enabling real-time lookups by frontline staff",
       results: [
-        "Real-time access to uninsured vehicle database for frontline officers",
+        "Real-time access to partner data for frontline staff",
         "Daily automated feed processing ensuring up-to-date information",
-        "Seamless integration with Vehicle and Driver mobile applications",
-        "Improved road safety enforcement capabilities",
+        "Seamless integration with frontline mobile applications",
         "Model for inter-agency data sharing and API integration"
       ],
       tags: ["API Integration", "Data Integration", "Mobile Enablement", "Inter-Agency Collaboration"],
@@ -73,9 +72,9 @@ export default function CaseStudies() {
     },
     {
       title: "Open Source Security & Governance",
-      client: "An Garda Síochána",
+      client: "Large public sector organisation",
       challenge: "Uncontrolled use of open source packages risking introduction of security vulnerabilities and malicious code into critical systems",
-      solution: "Introduced Nexus Lifecycle for comprehensive open source governance. Implemented automated scanning of all projects for vulnerabilities. Deployed Nexus Firewall to proxy external package repositories, automatically quarantining known malicious packages before they enter the organisation",
+      solution: "Introduced an open source governance platform. Implemented automated scanning of all projects for vulnerabilities. Deployed a repository firewall to proxy external package repositories, automatically quarantining known malicious packages before they enter the organisation",
       results: [
         "Proactive prevention of vulnerabilities at source through repository firewall",
         "Automated scanning ensuring no vulnerable packages in production",
@@ -88,9 +87,9 @@ export default function CaseStudies() {
     },
     {
       title: "DevOps & Platform Modernization",
-      client: "An Garda Síochána",
+      client: "Large public sector organisation",
       challenge: "Manual deployment processes, inconsistent environments, lack of automation across diverse infrastructure including VMs, containers, and mobile platforms",
-      solution: "Introduced Red Hat OpenShift as container-based platform. Deployed Azure DevOps on-premise with comprehensive visibility across all environments. Established automated CI/CD pipelines for deployments to OpenShift, VMs, and Google's Enterprise Play Store",
+      solution: "Introduced Red Hat OpenShift as container-based platform. Deployed a self-hosted CI/CD platform with comprehensive visibility across all environments. Established automated CI/CD pipelines for deployments to OpenShift, VMs, and a managed enterprise app store",
       results: [
         "Automated deployment pipelines ensuring consistency across all platforms",
         "Introduced modern container orchestration with Red Hat OpenShift",
