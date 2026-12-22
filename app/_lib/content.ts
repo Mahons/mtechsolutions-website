@@ -214,7 +214,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     outcomes: [
       'A supported enterprise container platform in production for the organisation’s applications.',
       'Consistent, automated deployments in place of manual processes.',
-      'Half of the organisation’s teams are already onboarded, with more to follow.',
+      'The QA, DevOps and security teams are all onboarded, along with half of the organisation’s engineering teams, with more to follow.',
       '[CONFIRM: any measured change in release frequency or lead time]',
     ],
     tags: ['OpenShift', 'Platform architecture', 'Public sector'],
