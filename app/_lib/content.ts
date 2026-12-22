@@ -168,7 +168,7 @@ export const SERVICES: Service[] = [
     offers: [
       { title: 'Open source governance', body: 'Policies for which components are allowed, with automated checks across every project, using an open source governance platform.' },
       { title: 'Repository firewall', body: 'Stopping known-malicious or non-compliant packages at the point they enter the organisation, with a repository firewall in front of your package repositories.' },
-      { title: 'Quality and security gates', body: 'Code analysis built into pipelines, for example with SonarQube, with thresholds teams understand and accept.' },
+      { title: 'Quality and security gates', body: 'Code analysis built into pipelines, with thresholds teams understand and accept.' },
       { title: 'Image governance', body: 'Controlled container registries, for example Red Hat Quay, with scanning and promotion rules.' },
       { title: 'Software bills of materials (SBOMs)', body: 'Generating, storing and using SBOMs, so you can answer “are we affected?” quickly when a new vulnerability is announced.' },
       { title: 'Pipeline design', body: 'Bringing these controls into CI/CD so that security is a property of the delivery process, not a separate review at the end.' },
@@ -406,9 +406,9 @@ export const HOME_FEATURED_CASE_STUDIES = ['modern-engineering-programme', 'ente
 export const CAPABILITY_LAYERS = [
   { label: 'Developer experience', items: ['Golden paths', 'Self-service templates', '3scale API management'] },
   { label: 'Delivery and GitOps', items: ['Argo CD', 'Tekton', 'Azure DevOps', 'Ansible'] },
-  { label: 'Software supply chain', items: ['Open source governance', 'Repository firewall', 'Artefact repositories', 'SonarQube', 'Quay', 'SBOM'] },
+  { label: 'Software supply chain', items: ['Open source governance', 'Repository firewall', 'Artefact repositories', 'Code quality gates', 'Quay', 'SBOM'] },
   { label: 'Platform', items: ['Red Hat OpenShift', 'Advanced Cluster Management', 'Multi-cluster design'] },
-  { label: 'Identity and observability', items: ['Keycloak', 'Active Directory', 'Elastic', 'OpenTelemetry'] },
+  { label: 'Identity and observability', items: ['Single sign-on', 'Directory integration', 'Elastic', 'OpenTelemetry'] },
 ];
 
 export const AWARDS = [
