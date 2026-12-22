@@ -202,7 +202,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     context: 'A large public sector organisation running applications on virtual machines needed a supported, secure platform for modern applications.',
     challenge: 'Deployments were largely manual and environments inconsistent, which made releases slow and hard to audit.',
     role: 'Lead architect on the client side, with the final say on architectural decisions. Each decision was recorded as an architecture decision record (ADR).',
-    approach: 'Red Hat OpenShift introduced as the enterprise container platform, with automated build and deployment pipelines [CONFIRM: GitOps, a controlled image registry and identity integration, if these were part of this platform; see copy doc for tool names]. [CONFIRM: whether multi-cluster management is in place and can be mentioned]',
+    approach: 'Red Hat OpenShift introduced as the enterprise container platform. Both the platform and the applications onboarded to it are deployed through GitOps with Argo CD, with Red Hat Quay as the image registry. Red Hat Advanced Cluster Management, run from a hub cluster, manages multiple clusters. [CONFIRM: identity integration, if part of this platform]',
     outcomes: [
       'A supported enterprise container platform in production for the organisation’s applications.',
       'Consistent, automated deployments in place of manual processes.',
