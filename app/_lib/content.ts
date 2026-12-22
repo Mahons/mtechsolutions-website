@@ -135,7 +135,7 @@ export const SERVICES: Service[] = [
       { title: 'Golden paths', body: 'Supported, documented routes from code to production that make the secure way the easy way.' },
       { title: 'Self-service', body: 'Templates and automation that let teams create environments, pipelines and services without waiting on another team.' },
       { title: 'Integration', body: 'Bringing your container platform, pipelines, code quality, artefact management, identity and observability together as one engineering capability, rather than a set of separate tools.' },
-      { title: 'API management', body: 'Consistent publishing, security and governance of APIs, for example with Red Hat 3scale.' },
+      { title: 'API management', body: 'Consistent publishing, security and governance of APIs.' },
       { title: 'Observability', body: 'A shared approach to logs, metrics and traces, for example with Elastic and OpenTelemetry, so teams can see what their services are doing.' },
       { title: 'Operating model', body: 'Clear ownership between platform and product teams, a backlog for the platform, and measures of adoption.' },
     ],
@@ -316,7 +316,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     approach: 'Designed an integrated engineering platform that connects the container platform, CI/CD, code quality analysis, artefact and image repositories, open source governance and identity into one supported path from code to production. The programme also delivered the enterprise OpenShift platform, open source governance, the CI/CD platform and the API management layer, each described in its own case study below. Standards and shared pipeline templates give teams a consistent, secure default.',
     outcomes: [
       'One supported engineering path replacing separate, team-by-team tooling.',
-      'Security and quality checks applied consistently across projects.',
+      'Every new project goes through the open source checks, and existing projects are being brought in.',
       'The programme’s OpenShift platform is already used by all of the QA, DevOps and security teams and half of the engineering teams, with more to follow.',
     ],
     tags: ['Platform engineering', 'Engineering transformation', 'Integration'],
@@ -346,14 +346,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: 'Enterprise DevSecOps implementation',
     metaTitle: 'DevSecOps Case Study: Open Source Governance',
     summary: 'Controlling open source risk at the point it enters the organisation.',
-    metaDescription: 'Open source governance and a repository firewall that stop vulnerable and malicious packages before they reach developers.',
+    metaDescription: 'Open source governance for every new project, and a repository firewall that stops known-malicious packages before they reach developers.',
     context: 'Critical public-sector systems depended on a large and growing number of open source packages.',
     challenge: 'Uncontrolled use of open source packages risked bringing vulnerabilities and malicious code into critical systems.',
     role: 'Introduced and led the implementation of the governance tooling across the delivery pipeline, and defined the standards it enforces, working with the relevant teams. Day-to-day management and governance then passed to the DevSecOps and security teams.',
-    approach: 'Introduced an open source governance platform, with automated scanning of all projects for known vulnerabilities. Placed a repository firewall in front of external package repositories, so known-malicious packages are quarantined automatically before they reach developers.',
+    approach: 'Introduced an open source governance platform, with automated scanning for known vulnerabilities. Every new project is scanned, and existing projects are being added. Placed a repository firewall in front of external package repositories, so known-malicious packages are quarantined automatically before they reach developers.',
     outcomes: [
-      'Vulnerable and malicious packages are stopped at the point of entry, not found after release.',
-      'Organisation-wide visibility of open source risk across projects.',
+      'Known-malicious packages are stopped at the point of entry, not found after release.',
+      'One view of open source risk across the projects covered.',
       'Every new project goes through the open source checks, and existing projects are being brought in.',
     ],
     tags: ['DevSecOps', 'Software supply chain', 'Open source governance'],
@@ -403,7 +403,7 @@ export const CASE_STUDIES: CaseStudy[] = [
 export const HOME_FEATURED_CASE_STUDIES = ['modern-engineering-programme', 'enterprise-openshift-platform', 'enterprise-devsecops'];
 
 export const CAPABILITY_LAYERS = [
-  { label: 'Developer experience', items: ['Golden paths', 'Self-service templates', '3scale API management'] },
+  { label: 'Developer experience', items: ['Golden paths', 'Self-service templates', 'API management'] },
   { label: 'Delivery and GitOps', items: ['Argo CD', 'Tekton', 'Azure DevOps', 'Ansible'] },
   { label: 'Software supply chain', items: ['Open source governance', 'Repository firewall', 'Artefact repositories', 'Code quality gates', 'Quay', 'SBOM'] },
   { label: 'Platform', items: ['Red Hat OpenShift', 'Advanced Cluster Management', 'Multi-cluster design'] },
