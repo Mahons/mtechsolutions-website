@@ -79,7 +79,7 @@ export const SERVICES: Service[] = [
     ],
     offersHeading: 'What I offer',
     offers: [
-      { title: 'OpenShift Architecture Assessment', body: 'A fixed-scope review of your current or planned platform, 4 to 6 days of my time spread over three to four weeks, provided the relevant teams are available to meet. Most of that time goes on analysis; the rest on the report and the briefing. It covers cluster design, multi-cluster management, GitOps, security, identity and day-2 operations. You receive a written report, a briefing for your team and a prioritised, costed roadmap. Most clients start here.' },
+      { title: 'OpenShift Architecture Assessment', body: 'A fixed-scope review of your current or planned platform, 5 to 8 days of my time spread over three to four weeks, provided the relevant teams are available to meet. Most of that time goes on analysis; the rest on the report, the briefing and revising the report with you. It covers cluster design, multi-cluster management, GitOps, security, identity and day-2 operations. You receive a written report, a briefing for your team and a prioritised, costed roadmap. Most clients start here.' },
       { title: 'Platform architecture and delivery', body: 'Design and build of your platform with your team: cluster topology, multi-cluster management with Advanced Cluster Management, GitOps with Argo CD, pipelines with Tekton or Azure DevOps, automation with Ansible, image management with Quay, and identity integration with Keycloak or Active Directory.' },
       { title: 'Architecture advisory', body: 'Ongoing senior input for a platform team, typically one or two days a month: design reviews, upgrade planning and decisions that are hard to reverse.' },
     ],
