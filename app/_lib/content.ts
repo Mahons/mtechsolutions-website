@@ -192,7 +192,7 @@ export const SERVICES: Service[] = [
       { title: 'Technical delivery leadership', body: 'Leading and mentoring architects and engineers, and keeping a programme’s technical direction coherent.' },
     ],
     sections: [
-      { heading: 'Why pragmatic', paragraphs: ['I have worked on systems that stay in production for well over a decade [CONFIRM: wording, based on CJIP’s time in service]. That teaches you to favour designs a team can understand, operate and change, over designs that look impressive in a diagram. I bring that bias to every engagement.'] },
+      { heading: 'Why pragmatic', paragraphs: ['I have worked on systems that stay in production for well over a decade. That teaches you to favour designs a team can understand, operate and change, over designs that look impressive in a diagram. I bring that bias to every engagement.'] },
     ],
     engagements: [
       { title: 'Architecture advisory', body: 'A set number of days a month as senior architect to a programme, directly or as part of a partner’s engagement.' },

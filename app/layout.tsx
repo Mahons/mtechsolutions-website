@@ -3,7 +3,7 @@ import { Inter, Inter_Tight, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import Header from './_components/site/Header';
 import Footer from './_components/site/Footer';
-import GoogleAnalytics from './_components/site/GoogleAnalytics';
+import CookieConsent from './_components/site/CookieConsent';
 import JsonLd from './_components/seo/JsonLd';
 import { SITE } from './_lib/site';
 import { organisationSchema } from './_lib/seo';
@@ -42,7 +42,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </main>
         <Footer />
         <JsonLd data={organisationSchema} />
-        <GoogleAnalytics />
+        <CookieConsent />
       </body>
     </html>
   );

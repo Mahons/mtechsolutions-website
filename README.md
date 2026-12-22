@@ -38,7 +38,7 @@ The site is static, so the form needs a form service to deliver messages.
 - `app/_lib/site.ts`: name, URLs, email, Calendly, LinkedIn and GA4 ID, plus navigation.
 - `app/_lib/content.ts`: service and case study copy.
 - `app/_lib/seo.ts`: page metadata helper and structured data.
-- `app/_components/`: `ui/` (buttons, icons, markers), `site/` (header, footer, analytics), `sections/` (page sections), `contact/` (form, Calendly).
+- `app/_components/`: `ui/` (buttons, icons, markers), `site/` (header, footer, cookie consent and Google Analytics), `sections/` (page sections), `contact/` (form, Calendly).
 - `app/[legacy]/`: redirect pages for old URLs from the previous site.
 
 ## Deployment

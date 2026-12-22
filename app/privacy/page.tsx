@@ -26,10 +26,13 @@ export default function PrivacyPage() {
           <ul>
             <li><strong>Enquiries.</strong> When you email me or use the contact form, I receive your name, email address, organisation (if given) and message. I use them only to reply and to discuss possible work. Legal basis: steps taken at your request before a contract, and legitimate interest in responding to business enquiries.</li>
             <li><strong>Bookings.</strong> Calls are booked through Calendly, which processes the details you enter under its own privacy policy. The booking calendar loads only when you choose to open it.</li>
-            <li><strong>Analytics.</strong> This site uses Google Analytics 4 to understand how many people visit and which pages they read. <Rich text="[CONFIRM: consent approach for analytics cookies before launch]" /></li>
+            <li><strong>Analytics.</strong> If you accept analytics cookies, this site uses Google Analytics 4 to understand how many people visit and which pages they read. Google Analytics does not load, and sets no cookies, unless you choose “Accept analytics” in the cookie banner. Legal basis: your consent.</li>
           </ul>
           <h2>How long I keep it</h2>
-          <p><Rich text="Enquiry emails are kept for [CONFIRM: retention period] unless they lead to work, when normal business record rules apply." /></p>
+          <p>Enquiry emails are kept for 12 months unless they lead to work, when normal business record rules apply.</p>
+          <h2>Cookies and your choice</h2>
+          <p>The first time you visit, a banner asks whether you accept analytics cookies. Accepting and rejecting are equally easy, and the site works the same either way. If you accept, Google Analytics sets its own cookies (named <code>_ga</code> and <code>_ga_…</code>), which last up to two years. Your choice itself is stored in your browser’s local storage, not in a cookie, and is asked again after 12 months.</p>
+          <p>You can change your mind at any time with the “Cookie settings” link at the bottom of every page. If you withdraw consent, the analytics cookies are deleted and Google Analytics stops running.</p>
           <h2>Your rights</h2>
           <p>You can ask for a copy of your data, or ask me to correct or delete it, by emailing <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. You can also complain to the Data Protection Commission (dataprotection.ie).</p>
         </div>

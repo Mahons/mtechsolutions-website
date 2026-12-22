@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Logo from '../ui/Logo';
+import CookieSettingsButton from './CookieSettingsButton';
 import { PROFILE } from '../../_lib/content';
 import { SERVICE_NAV, SITE } from '../../_lib/site';
 
@@ -44,7 +45,7 @@ export default function Footer() {
           <p>
             © {new Date().getFullYear()} {SITE.legalName}, trading as {SITE.name}. Registered in Ireland, {PROFILE.companyNumber}. Red Hat Ready Partner.
           </p>
-          <p><Link href="/privacy/" className="hover:text-fg">Privacy notice</Link></p>
+          <p className="flex gap-5"><Link href="/privacy/" className="hover:text-fg">Privacy notice</Link><CookieSettingsButton /></p>
         </div>
       </div>
     </footer>
