@@ -238,7 +238,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     context: 'Critical public-sector systems depended on a large and growing number of open source packages.',
     challenge: 'Uncontrolled use of open source packages risked bringing vulnerabilities and malicious code into critical systems.',
     role: 'Introduced and led the implementation of the governance tooling across the delivery pipeline, and defined the standards it enforces, working with the relevant teams. Day-to-day management and governance then passed to the DevSecOps and security teams.',
-    approach: 'Introduced Sonatype Nexus Lifecycle for open source governance, with automated scanning of all projects for known vulnerabilities. Deployed Nexus Firewall in front of external package repositories, so known-malicious packages are quarantined automatically before they reach developers.',
+    approach: 'Introduced an open source governance platform, with automated scanning of all projects for known vulnerabilities. Placed a repository firewall in front of external package repositories, so known-malicious packages are quarantined automatically before they reach developers.',
     outcomes: [
       'Vulnerable and malicious packages are stopped at the point of entry, not found after release.',
       'Organisation-wide visibility of open source risk across projects.',
@@ -272,7 +272,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     context: 'Applications were deployed to a mix of targets: a container platform, virtual machines and managed mobile devices.',
     challenge: 'Manual deployment processes and inconsistent environments, with little shared visibility of what was released where.',
     role: 'Set the pipeline standards, which were peer reviewed, and built the first pipelines myself as blueprints for teams to follow.',
-    approach: 'A self-hosted Azure DevOps platform with automated pipelines deploying to OpenShift, to virtual machines and to the managed Google Play store for enterprise mobile apps, with visibility of releases across all environments.',
+    approach: 'A self-hosted CI/CD platform with automated pipelines deploying to OpenShift, to virtual machines and to a managed enterprise app store for mobile apps, with visibility of releases across all environments.',
     outcomes: [
       'Automated, repeatable deployments to every target platform.',
       'One place to see what is deployed across environments.',
