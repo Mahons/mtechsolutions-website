@@ -90,6 +90,7 @@ export const SERVICES: Service[] = [
         paragraphs: [
           'Red Hat is retiring 3scale API Management. The hosted service closes on 30 June 2027, and maintenance support for self-managed installations ends on 31 December 2027, with paid extended support available until the end of 2030. That is less time than it sounds, because every team that publishes or consumes your APIs has to move and test.',
           'I offer a short, fixed-scope migration assessment: an inventory of your APIs, policies and consumers, a vendor-neutral comparison of the replacement options against your requirements, and a phased migration plan with the risks and effort of each step. About [CONFIRM: effort in days] days of my time.',
+          'I have eight years of hands-on experience with Traefik, one of the common replacement options. I still assess every option against your requirements rather than starting from a preferred product.',
         ],
       },
       { heading: 'When OpenShift is not the answer', paragraphs: ['OpenShift is a strong choice for organisations that need a supported, secure, enterprise-grade Kubernetes platform. It is not always the right one. If your needs are better met by a managed cloud service or a simpler setup, I will say so in the assessment.'] },
