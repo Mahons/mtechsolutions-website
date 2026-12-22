@@ -42,6 +42,8 @@ export type CaseStudy = {
   outcomes: string[];
   tags: string[];
   services: string[];
+  /** Case studies shown first under "More case studies". */
+  related?: string[];
 };
 
 const bookCall: Cta = { label: 'Book a 30-minute architecture call', href: SITE.calendly };
@@ -210,7 +212,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     context: 'A large public sector organisation running applications on virtual machines needed a supported, secure platform for modern applications.',
     challenge: 'Deployments were largely manual and environments inconsistent, which made releases slow and hard to audit.',
     role: 'Lead architect on the client side, with the final say on architectural decisions. Each decision was recorded as an architecture decision record (ADR).',
-    approach: 'Red Hat OpenShift introduced as the enterprise container platform. Both the platform and the applications onboarded to it are deployed through GitOps with Argo CD, with Red Hat Quay as the image registry. Red Hat Advanced Cluster Management, run from a hub cluster, manages multiple clusters. Access is managed through a modern identity platform, integrated with the organisation’s existing directory.',
+    approach: 'Red Hat OpenShift introduced as the enterprise container platform, delivered as part of the organisation’s modern engineering programme. Both the platform and the applications onboarded to it are deployed through GitOps with Argo CD, with Red Hat Quay as the image registry. Red Hat Advanced Cluster Management, run from a hub cluster, manages multiple clusters. Access is managed through a modern identity platform, integrated with the organisation’s existing directory.',
     outcomes: [
       'A supported enterprise container platform in production for the organisation’s applications.',
       'Consistent, automated deployments in place of manual processes.',
@@ -219,6 +221,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     tags: ['OpenShift', 'Platform architecture', 'Public sector'],
     services: ['openshift'],
+    related: ['modern-engineering-programme'],
   },
   {
     slug: 'modern-engineering-programme',
@@ -228,15 +231,15 @@ export const CASE_STUDIES: CaseStudy[] = [
     context: 'Delivery teams in a large public sector organisation used a range of tools for source control, pipelines, code quality, artefact management and security scanning, adopted at different times by different teams.',
     challenge: 'The tools did not work together as a whole. Standards, visibility and security controls varied from team to team.',
     role: 'I lead the programme as architect and technical lead, directing a small supplier team of engineers and a project manager.',
-    approach: 'Designed an integrated engineering platform that connects the container platform, CI/CD, code quality analysis, artefact and image repositories, open source governance and identity into one supported path from code to production. Standards and shared pipeline templates give teams a consistent, secure default.',
+    approach: 'Designed an integrated engineering platform that connects the container platform, CI/CD, code quality analysis, artefact and image repositories, open source governance and identity into one supported path from code to production. The programme’s container platform is the enterprise OpenShift platform described in its own case study. Standards and shared pipeline templates give teams a consistent, secure default.',
     outcomes: [
       'One supported engineering path replacing separate, team-by-team tooling.',
       'Security and quality checks applied consistently across projects.',
-      '[CONFIRM: number of teams or developers using the platform]',
-      '[CONFIRM: any adoption or delivery measure that can be shared]',
+      'The programme’s OpenShift platform is already used by all of the QA, DevOps and security teams and half of the engineering teams, with more to follow.',
     ],
     tags: ['Platform engineering', 'Engineering transformation', 'Integration'],
     services: ['platform-engineering'],
+    related: ['enterprise-openshift-platform'],
   },
   {
     slug: 'enterprise-devsecops',

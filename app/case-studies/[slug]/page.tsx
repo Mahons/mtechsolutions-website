@@ -27,7 +27,10 @@ export default async function CaseStudyPage({ params }: Params) {
   if (!c) notFound();
   const path = `/case-studies/${c.slug}/`;
   const services = c.services.map(getService).filter((s) => !!s);
-  const others = CASE_STUDIES.filter((o) => o.slug !== c.slug).slice(0, 2);
+  const others = [
+    ...(c.related ?? []).map(getCaseStudy).filter((o) => !!o),
+    ...CASE_STUDIES.filter((o) => o.slug !== c.slug && !c.related?.includes(o.slug)),
+  ].slice(0, 2);
 
   const parts: { id: string; heading: string; body: React.ReactNode }[] = [
     { id: 'context', heading: 'Context', body: <p><Rich text={c.context} /></p> },
