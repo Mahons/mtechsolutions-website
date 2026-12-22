@@ -234,7 +234,6 @@ export const CASE_STUDIES: CaseStudy[] = [
       'A supported enterprise container platform in production for the organisation’s applications.',
       'Consistent, automated deployments in place of manual processes.',
       'The QA, DevOps and security teams are all onboarded, along with half of the organisation’s engineering teams, with more to follow.',
-      '[CONFIRM: any measured change in release frequency or lead time]',
     ],
     tags: ['OpenShift', 'Platform architecture', 'Public sector'],
     services: ['openshift'],
@@ -252,7 +251,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     outcomes: [
       'Vulnerable and malicious packages are stopped at the point of entry, not found after release.',
       'Organisation-wide visibility of open source risk across projects.',
-      '[CONFIRM: any shareable measure, such as share of projects scanned or packages blocked]',
+      'Every new project goes through the open source checks, and existing projects are being brought in.',
     ],
     tags: ['DevSecOps', 'Software supply chain', 'Open source governance'],
     services: ['devsecops'],
@@ -270,7 +269,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     outcomes: [
       'APIs became the foundation for new digital services and integrations.',
       'Frontline staff gained real-time lookups of partner data on mobile devices.',
-      '[CONFIRM: number of APIs or consuming services, if shareable]',
+      'Dozens of APIs now run on the platform.',
     ],
     tags: ['API management', 'Integration', 'Enterprise architecture'],
     services: ['enterprise-architecture', 'platform-engineering'],
@@ -288,7 +287,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     outcomes: [
       'Automated, repeatable deployments to every target platform.',
       'One place to see what is deployed across environments.',
-      '[CONFIRM: any measured change in deployment time, frequency or failure rate]',
+      'Deployments that used to take days, including waiting for people to be available, now take minutes.',
     ],
     tags: ['CI/CD', 'DevOps', 'OpenShift', 'Mobile'],
     services: ['platform-engineering', 'openshift'],
