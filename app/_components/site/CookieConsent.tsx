@@ -61,6 +61,7 @@ export default function CookieConsent() {
   const [choice, setChoice] = useState<Choice | null>(null);
   const [open, setOpen] = useState(false);
   const firstButton = useRef<HTMLButtonElement>(null);
+  const banner = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const saved = readChoice();
@@ -74,6 +75,23 @@ export default function CookieConsent() {
   useEffect(() => {
     if (open && choice !== null) firstButton.current?.focus();
   }, [open, choice]);
+
+  // While the banner is open, keep keyboard focus and the end of the page clear of it (WCAG 2.4.11).
+  useEffect(() => {
+    if (!open || !banner.current) return;
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() => {
+      const height = `${banner.current?.offsetHeight ?? 0}px`;
+      root.style.scrollPaddingBottom = `calc(${height} + 1rem)`;
+      document.body.style.paddingBottom = height;
+    });
+    observer.observe(banner.current);
+    return () => {
+      observer.disconnect();
+      root.style.scrollPaddingBottom = '';
+      document.body.style.paddingBottom = '';
+    };
+  }, [open]);
 
   // Count clicks on Calendly and email links, only for visitors who accepted analytics.
   useEffect(() => {
@@ -113,6 +131,7 @@ gtag('config', '${SITE.gaId}');`}
       )}
       {open && (
         <section
+          ref={banner}
           role="region"
           aria-label="Cookie choice"
           className="fixed inset-x-0 bottom-0 z-50 border-t border-ink-700 bg-ink-900 text-fg shadow-[0_-8px_24px_rgba(0,0,0,0.35)]"

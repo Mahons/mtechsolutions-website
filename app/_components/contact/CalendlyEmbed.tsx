@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { trackEvent } from '../../_lib/analytics';
 import { SITE } from '../../_lib/site';
 
@@ -11,7 +11,15 @@ import { SITE } from '../../_lib/site';
  */
 export default function CalendlyEmbed() {
   const [state, setState] = useState<'idle' | 'loading' | 'ready'>('idle');
-  const src = `${SITE.calendly}?embed_type=Inline&hide_gdpr_banner=1&embed_domain=${encodeURIComponent(new URL(SITE.url).host)}`;
+  const frame = useRef<HTMLIFrameElement>(null);
+
+  // The button that was pressed is gone, so move focus to the calendar that replaced it.
+  useEffect(() => {
+    if (state === 'loading') frame.current?.focus();
+  }, [state]);
+
+  // Calendly's own cookie banner is left on: this site's banner covers analytics only.
+  const src = `${SITE.calendly}?embed_type=Inline&embed_domain=${encodeURIComponent(new URL(SITE.url).host)}`;
 
   return (
     <div className="rounded-[10px] border border-line bg-white">
@@ -35,6 +43,7 @@ export default function CalendlyEmbed() {
               </div>
             )}
             <iframe
+              ref={frame}
               title="Book a 30-minute call with Stephen Mahon (Calendly)"
               src={src}
               className="relative h-full w-full rounded-t-[10px]"

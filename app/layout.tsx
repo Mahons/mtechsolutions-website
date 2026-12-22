@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   authors: [{ name: 'Stephen Mahon', url: `${SITE.url}/about/` }],
   // Proves ownership to Google Search Console. Keep it: removing it ends the verification.
   verification: { google: '2Y4JvlkdzTsDCX4Bfba0dSzNrWBH5XpxPukof8pwg7U' },
-  icons: { icon: '/favicon.png', apple: '/favicon.png' },
+  icons: { icon: '/favicon.png', apple: '/apple-touch-icon.png' },
   formatDetection: { telephone: false },
 };
 
@@ -35,16 +35,17 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en-IE" className={`${display.variable} ${body.variable} ${code.variable}`}>
       <body className="flex min-h-dvh flex-col">
-        <a href="#main" className="sr-only z-[100] rounded-md bg-white px-4 py-3 font-semibold text-text focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+        <a href="#main" className="sr-only z-[100] rounded-md bg-white font-semibold text-text focus:not-sr-only focus:fixed focus:px-4 focus:py-3 focus:left-4 focus:top-4">
           Skip to content
         </a>
+        {/* Early in the page so that keyboard and screen reader users reach the choice first. */}
+        <CookieConsent />
         <Header />
         <main id="main" className="flex-1" tabIndex={-1}>
           {children}
         </main>
         <Footer />
         <JsonLd data={organisationSchema} />
-        <CookieConsent />
       </body>
     </html>
   );

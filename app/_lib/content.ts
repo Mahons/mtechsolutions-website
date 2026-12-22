@@ -83,7 +83,7 @@ export const SERVICES: Service[] = [
     ],
     offersHeading: 'What I offer',
     offers: [
-      { title: 'OpenShift Architecture Assessment', body: 'A fixed-scope review of your current or planned platform, 5 to 8 days of my time spread over three to four weeks, provided the relevant teams are available to meet. Most of that time goes on analysis; the rest on the report, the briefing and one round of revisions with you. It covers cluster design, multi-cluster management, GitOps, security, identity and day-2 operations. You receive a written report, a briefing for your team and a prioritised, costed roadmap. Most clients start here.', link: { label: 'What the assessment covers', href: '/services/openshift-architecture-assessment/' } },
+      { title: 'OpenShift Architecture Assessment', body: 'A fixed-scope review of your current or planned platform, 5 to 8 days of my time spread over three to four weeks, provided the relevant teams are available to meet. Most of that time goes on analysis; the rest on the report, the briefing and one round of revisions with you. It covers cluster design, multi-cluster management, GitOps, security, identity and day-2 operations. You receive a written report, a briefing for your team and a prioritised, costed roadmap. It is the best place to start if you are not sure what you need.', link: { label: 'What the assessment covers', href: '/services/openshift-architecture-assessment/' } },
       { title: 'Platform architecture and delivery', body: 'Design and build of your platform with your team: cluster topology, multi-cluster management with Advanced Cluster Management, GitOps with Argo CD, pipelines with Tekton or Azure DevOps, automation with Ansible, image management with Quay, and integration with your identity platform and existing directory.' },
       { title: 'Architecture advisory', body: 'Ongoing senior input for a platform team, typically one or two days a month: design reviews, upgrade planning and decisions that are hard to reverse.' },
     ],
@@ -266,7 +266,6 @@ export const FIXED_SCOPE_SERVICES: Service[] = [
     closingHeading: 'Want to know where your platform stands? Let’s agree a scope.',
   },
   {
-    // Deliberately has no related case study: do not link this page to the API management case study.
     slug: '3scale-migration',
     path: '/services/3scale-migration/',
     name: '3scale Migration Assessment',
@@ -373,7 +372,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     approach: 'An organisation-wide API layer on an enterprise API management platform, with consistent standards and governance. One example is an integration with an external partner organisation: a daily data feed, exposed through APIs to mobile applications used by frontline staff.',
     outcomes: [
       'APIs became the foundation for new digital services and integrations.',
-      'Frontline staff gained real-time lookups of partner data on mobile devices.',
+      'Frontline staff can look up partner data on their mobile devices.',
       'Dozens of APIs now run on the platform.',
     ],
     tags: ['API management', 'Integration', 'Enterprise architecture'],

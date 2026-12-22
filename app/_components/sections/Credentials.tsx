@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { AWARDS } from '../../_lib/content';
 
 const STATS = [
-  { value: '25', unit: 'years', label: 'in enterprise technology' },
+  { value: '25', unit: 'years', label: 'in technology' },
   { value: '~20', unit: 'years', label: 'delivering enterprise systems for a large public sector organisation' },
   { value: '2×', unit: 'overall winner', label: 'Ireland eGovernment Awards, 2011 and 2017' },
 ];
