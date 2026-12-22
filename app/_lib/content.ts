@@ -255,7 +255,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     context: 'Siloed systems and limited integration made it hard for a large public sector organisation to build new digital services, including mobile services for frontline staff.',
     challenge: 'No organisation-wide approach to designing, securing and publishing APIs.',
     role: 'Championed and led an API-first strategy. Established a dedicated API team and defined its standards and governance.',
-    approach: 'An organisation-wide API layer with consistent standards and governance [CONFIRM: whether the API management product can be named; see copy doc]. One example is an integration with an external partner organisation: a daily data feed, exposed through APIs to mobile applications used by frontline staff.',
+    approach: 'An organisation-wide API layer on an enterprise API management platform, with consistent standards and governance. One example is an integration with an external partner organisation: a daily data feed, exposed through APIs to mobile applications used by frontline staff.',
     outcomes: [
       'APIs became the foundation for new digital services and integrations.',
       'Frontline staff gained real-time lookups of partner data on mobile devices.',
