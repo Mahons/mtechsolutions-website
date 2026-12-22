@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import PageHero from '../_components/sections/PageHero';
 import CaseStudyCard from '../_components/sections/CaseStudyCard';
 import CtaBand from '../_components/sections/CtaBand';
-import { CASE_STUDIES } from '../_lib/content';
+import { getCaseStudy, getProgrammeParts } from '../_lib/content';
+
+const PROGRAMME = 'modern-engineering-programme';
 import { pageMetadata } from '../_lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -12,6 +14,8 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function CaseStudiesPage() {
+  const programme = getCaseStudy(PROGRAMME)!;
+  const parts = getProgrammeParts(PROGRAMME);
   return (
     <>
       <PageHero
@@ -23,9 +27,17 @@ export default function CaseStudiesPage() {
 
       <section className="section bg-paper" aria-labelledby="studies-title">
         <div className="container-x">
-          <h2 id="studies-title" className="sr-only">All case studies</h2>
-          <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {CASE_STUDIES.map((c) => (
+          <p className="t-eyebrow text-brand-600">The programme</p>
+          <h2 id="studies-title" className="t-h2 mt-4 max-w-[28ch] text-text">One engineering programme, delivered in parts.</h2>
+          <p className="t-lead mt-5 max-w-3xl text-text-muted">
+            I lead a modern engineering programme as architect and technical lead. The platform, security, delivery and API work below were all delivered as part of it.
+          </p>
+          <div className="mt-10">
+            <CaseStudyCard study={programme} headingLevel="h3" />
+          </div>
+          <h3 className="t-eyebrow mt-14 text-text-subtle">Delivered as part of the programme</h3>
+          <ul className="mt-5 grid gap-6 md:grid-cols-2">
+            {parts.map((c) => (
               <li key={c.slug}><CaseStudyCard study={c} headingLevel="h3" /></li>
             ))}
           </ul>

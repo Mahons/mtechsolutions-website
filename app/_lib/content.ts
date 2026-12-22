@@ -42,8 +42,8 @@ export type CaseStudy = {
   outcomes: string[];
   tags: string[];
   services: string[];
-  /** Case studies shown first under "More case studies". */
-  related?: string[];
+  /** Slug of the programme this work was delivered under, if any. */
+  partOf?: string;
 };
 
 const bookCall: Cta = { label: 'Book a 30-minute architecture call', href: SITE.calendly };
@@ -205,6 +205,23 @@ export const SERVICES: Service[] = [
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
+    slug: 'modern-engineering-programme',
+    title: 'A modern engineering programme',
+    summary: 'Bringing separate enterprise engineering products together into one integrated, governed engineering capability.',
+    metaDescription: 'Integrating container platform, CI/CD, code quality, artefact management and security scanning into one engineering capability.',
+    context: 'Delivery teams in a large public sector organisation used a range of tools for source control, pipelines, code quality, artefact management and security scanning, adopted at different times by different teams.',
+    challenge: 'The tools did not work together as a whole. Standards, visibility and security controls varied from team to team.',
+    role: 'I lead the programme as architect and technical lead, directing a small supplier team of engineers and a project manager.',
+    approach: 'Designed an integrated engineering platform that connects the container platform, CI/CD, code quality analysis, artefact and image repositories, open source governance and identity into one supported path from code to production. The programme also delivered the enterprise OpenShift platform, open source governance, the CI/CD platform and the API management layer, each described in its own case study below. Standards and shared pipeline templates give teams a consistent, secure default.',
+    outcomes: [
+      'One supported engineering path replacing separate, team-by-team tooling.',
+      'Security and quality checks applied consistently across projects.',
+      'The programme’s OpenShift platform is already used by all of the QA, DevOps and security teams and half of the engineering teams, with more to follow.',
+    ],
+    tags: ['Platform engineering', 'Engineering transformation', 'Integration'],
+    services: ['platform-engineering'],
+  },
+  {
     slug: 'enterprise-openshift-platform',
     title: 'Building an enterprise OpenShift platform',
     summary: 'Introducing Red Hat OpenShift as the container platform for a large public sector organisation.',
@@ -221,25 +238,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     tags: ['OpenShift', 'Platform architecture', 'Public sector'],
     services: ['openshift'],
-    related: ['modern-engineering-programme'],
-  },
-  {
-    slug: 'modern-engineering-programme',
-    title: 'A modern engineering programme',
-    summary: 'Bringing separate enterprise engineering products together into one integrated, governed engineering capability.',
-    metaDescription: 'Integrating container platform, CI/CD, code quality, artefact management and security scanning into one engineering capability.',
-    context: 'Delivery teams in a large public sector organisation used a range of tools for source control, pipelines, code quality, artefact management and security scanning, adopted at different times by different teams.',
-    challenge: 'The tools did not work together as a whole. Standards, visibility and security controls varied from team to team.',
-    role: 'I lead the programme as architect and technical lead, directing a small supplier team of engineers and a project manager.',
-    approach: 'Designed an integrated engineering platform that connects the container platform, CI/CD, code quality analysis, artefact and image repositories, open source governance and identity into one supported path from code to production. The programme’s container platform is the enterprise OpenShift platform described in its own case study. Standards and shared pipeline templates give teams a consistent, secure default.',
-    outcomes: [
-      'One supported engineering path replacing separate, team-by-team tooling.',
-      'Security and quality checks applied consistently across projects.',
-      'The programme’s OpenShift platform is already used by all of the QA, DevOps and security teams and half of the engineering teams, with more to follow.',
-    ],
-    tags: ['Platform engineering', 'Engineering transformation', 'Integration'],
-    services: ['platform-engineering'],
-    related: ['enterprise-openshift-platform'],
+    partOf: 'modern-engineering-programme',
   },
   {
     slug: 'enterprise-devsecops',
@@ -257,6 +256,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     tags: ['DevSecOps', 'Software supply chain', 'Open source governance'],
     services: ['devsecops'],
+    partOf: 'modern-engineering-programme',
   },
   {
     slug: 'api-management',
@@ -274,6 +274,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     tags: ['API management', 'Integration', 'Enterprise architecture'],
     services: ['enterprise-architecture', 'platform-engineering'],
+    partOf: 'modern-engineering-programme',
   },
   {
     slug: 'ci-cd-modernisation',
@@ -291,10 +292,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     tags: ['CI/CD', 'DevOps', 'OpenShift', 'Mobile'],
     services: ['platform-engineering', 'openshift'],
+    partOf: 'modern-engineering-programme',
   },
 ];
 
-export const HOME_FEATURED_CASE_STUDIES = ['enterprise-openshift-platform', 'modern-engineering-programme', 'enterprise-devsecops'];
+export const HOME_FEATURED_CASE_STUDIES = ['modern-engineering-programme', 'enterprise-openshift-platform', 'enterprise-devsecops'];
 
 export const CAPABILITY_LAYERS = [
   { label: 'Developer experience', items: ['Golden paths', 'Self-service templates', '3scale API management'] },
@@ -317,3 +319,4 @@ export const PROFILE = {
 
 export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug);
 export const getCaseStudy = (slug: string) => CASE_STUDIES.find((c) => c.slug === slug);
+export const getProgrammeParts = (slug: string) => CASE_STUDIES.filter((c) => c.partOf === slug);

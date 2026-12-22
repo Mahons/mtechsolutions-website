@@ -7,7 +7,7 @@ import CtaBand from '../../_components/sections/CtaBand';
 import Icon from '../../_components/ui/Icon';
 import Rich from '../../_components/ui/Rich';
 import JsonLd from '../../_components/seo/JsonLd';
-import { CASE_STUDIES, getCaseStudy, getService } from '../../_lib/content';
+import { CASE_STUDIES, getCaseStudy, getProgrammeParts, getService } from '../../_lib/content';
 import { SITE, absoluteUrl } from '../../_lib/site';
 import { pageMetadata } from '../../_lib/seo';
 
@@ -27,10 +27,12 @@ export default async function CaseStudyPage({ params }: Params) {
   if (!c) notFound();
   const path = `/case-studies/${c.slug}/`;
   const services = c.services.map(getService).filter((s) => !!s);
-  const others = [
-    ...(c.related ?? []).map(getCaseStudy).filter((o) => !!o),
-    ...CASE_STUDIES.filter((o) => o.slug !== c.slug && !c.related?.includes(o.slug)),
-  ].slice(0, 2);
+  const programme = c.partOf ? getCaseStudy(c.partOf) : undefined;
+  const programmeParts = getProgrammeParts(c.slug);
+  // A programme lists everything it delivered; a part lists the programme's other parts.
+  const others = programmeParts.length
+    ? programmeParts
+    : CASE_STUDIES.filter((o) => o.slug !== c.slug && o.partOf === c.partOf).slice(0, 2);
 
   const parts: { id: string; heading: string; body: React.ReactNode }[] = [
     { id: 'context', heading: 'Context', body: <p><Rich text={c.context} /></p> },
@@ -60,7 +62,18 @@ export default async function CaseStudyPage({ params }: Params) {
         title={c.title}
         lead={<Rich text={c.summary} />}
         crumbs={[{ name: 'Case Studies', path: '/case-studies/' }, { name: c.title, path }]}
-      />
+      >
+        {programme ? (
+          <p className="t-small text-fg-muted">
+            Part of{' '}
+            <Link href={`/case-studies/${programme.slug}/`} className="font-semibold text-brand-300 underline underline-offset-4 hover:text-fg">
+              {programme.title}
+            </Link>
+          </p>
+        ) : programmeParts.length ? (
+          <p className="t-small text-fg-muted">A programme made up of {programmeParts.length} pieces of work, each with its own case study below.</p>
+        ) : null}
+      </PageHero>
 
       <article className="section bg-white" aria-labelledby="study-title">
         <h2 id="study-title" className="sr-only">{c.title}</h2>
@@ -97,7 +110,7 @@ export default async function CaseStudyPage({ params }: Params) {
       <section className="section bg-paper" aria-labelledby="more-title">
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 id="more-title" className="t-h2 text-text">More case studies</h2>
+            <h2 id="more-title" className="t-h2 text-text">{programmeParts.length ? 'What the programme delivered' : 'Other parts of the programme'}</h2>
             <Link href="/case-studies/" className="link-arrow text-brand-600">All case studies <Icon name="arrow-right" className="h-4 w-4" /></Link>
           </div>
           <ul className="mt-10 grid gap-6 md:grid-cols-2">
@@ -120,6 +133,7 @@ export default async function CaseStudyPage({ params }: Params) {
           author: { '@id': `${SITE.url}/about/#stephen-mahon` },
           publisher: { '@id': `${SITE.url}/#organisation` },
           about: c.tags,
+          ...(programme ? { isPartOf: { '@type': 'Article', headline: programme.title, url: absoluteUrl(`/case-studies/${programme.slug}/`) } } : {}),
         }}
       />
     </>
