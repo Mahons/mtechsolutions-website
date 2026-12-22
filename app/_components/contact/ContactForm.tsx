@@ -47,7 +47,7 @@ export function validate(v: Values): Errors {
   if (!v.enquiry) e.enquiry = 'Choose what your enquiry is about.';
   if (v.message.trim().length < 20) e.message = 'Tell me a little more: at least 20 characters.';
   else if (v.message.length > 5000) e.message = 'Message must be 5,000 characters or fewer.';
-  if (!v.consent) e.consent = 'Confirm that I can use these details to reply to you.';
+  if (!v.consent) e.consent = 'Confirm that you have read the privacy notice.';
   return e;
 }
 
@@ -228,8 +228,8 @@ export default function ContactForm() {
             checked={values.consent} onChange={(e) => set('consent', e.target.checked)}
             aria-invalid={!!errors.consent} aria-describedby={describedBy('consent')} />
           <label htmlFor={id('consent')} className="t-small text-text">
-            I agree that MTechSolutions can use these details to reply to my enquiry, as described in the{' '}
-            <Link href="/privacy/" className="font-semibold text-brand-600 underline">privacy notice</Link>.
+            I have read the <Link href="/privacy/" className="font-semibold text-brand-600 underline">privacy notice</Link>{' '}
+            and understand that MTechSolutions will use these details to reply to my enquiry.
           </label>
         </div>
         {errors.consent && <p id={id('consent-error')} className="field-error">{errors.consent}</p>}
