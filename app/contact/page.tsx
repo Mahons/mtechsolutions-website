@@ -61,7 +61,7 @@ export default function ContactPage() {
           </div>
           <div className="lg:col-span-5">
             <h2 id="message-title" className="t-h2 text-text">Or send a message</h2>
-            <p className="t-body mt-3 text-text-muted">I reply to every enquiry personally.</p>
+            <p className="t-body mt-3 text-text-muted">I reply to every enquiry personally, within one working day.</p>
             <div className="mt-6 rounded-[10px] border border-line bg-white p-6 sm:p-7">
               <Suspense fallback={<p className="t-small text-text-muted" role="status">Loading the form…</p>}>
                 <ContactForm />

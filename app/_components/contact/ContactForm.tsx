@@ -130,7 +130,7 @@ export default function ContactForm() {
     return (
       <div ref={statusRef} tabIndex={-1} role="status" className="rounded-[10px] border border-line bg-white p-8 outline-none">
         <h3 className="t-h3 text-text">Thank you. Your message has been sent.</h3>
-        <p className="t-body mt-3 text-text-muted">I reply to every enquiry, usually within two working days. If it is urgent, email {SITE.email}.</p>
+        <p className="t-body mt-3 text-text-muted">I reply to every enquiry within one working day. If it is urgent, email {SITE.email}.</p>
       </div>
     );
   }
