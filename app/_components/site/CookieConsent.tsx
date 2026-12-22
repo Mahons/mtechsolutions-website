@@ -1,20 +1,22 @@
 'use client';
 
+import Link from 'next/link';
 import Script from 'next/script';
 import { useEffect, useRef, useState } from 'react';
+import { trackEvent } from '../../_lib/analytics';
+import { SITE } from '../../_lib/site';
 
 /**
  * Cookie consent for Google Analytics.
  *
  * Nothing from Google Analytics loads, and no analytics cookie is set, until the visitor
- * chooses "Accept analytics". "Reject" has the same size and style. The choice is kept in
- * localStorage (not a cookie) for 12 months. The footer's "Cookie settings" button reopens
- * the banner. Withdrawing consent deletes the GA cookies and reloads the page so the GA
- * script stops running.
+ * chooses "Accept analytics". "Reject" is offered with equal weight. The choice is kept in
+ * localStorage (not a cookie) for 12 months, and the footer's "Cookie settings" button
+ * reopens the banner so it can be changed. Withdrawing consent deletes the GA cookies and
+ * reloads the page so the GA script is no longer running.
  */
 
-const GA_ID = 'G-JK6WYLH9WJ';
-const CONSENT_KEY = 'mts-analytics-consent';
+export const CONSENT_KEY = 'mts-analytics-consent';
 export const OPEN_CONSENT_EVENT = 'mts:open-cookie-settings';
 const MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
 
@@ -59,6 +61,7 @@ export default function CookieConsent() {
   const [choice, setChoice] = useState<Choice | null>(null);
   const [open, setOpen] = useState(false);
   const firstButton = useRef<HTMLButtonElement>(null);
+  const banner = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const saved = readChoice();
@@ -72,6 +75,35 @@ export default function CookieConsent() {
   useEffect(() => {
     if (open && choice !== null) firstButton.current?.focus();
   }, [open, choice]);
+
+  // While the banner is open, keep keyboard focus and the end of the page clear of it (WCAG 2.4.11).
+  useEffect(() => {
+    if (!open || !banner.current) return;
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() => {
+      const height = `${banner.current?.offsetHeight ?? 0}px`;
+      root.style.scrollPaddingBottom = `calc(${height} + 1rem)`;
+      document.body.style.paddingBottom = height;
+    });
+    observer.observe(banner.current);
+    return () => {
+      observer.disconnect();
+      root.style.scrollPaddingBottom = '';
+      document.body.style.paddingBottom = '';
+    };
+  }, [open]);
+
+  // Count clicks on Calendly and email links, only for visitors who accepted analytics.
+  useEffect(() => {
+    if (choice !== 'granted') return;
+    const onClick = (e: MouseEvent) => {
+      const href = (e.target as Element | null)?.closest?.('a')?.getAttribute('href') ?? '';
+      if (href.startsWith(SITE.calendly)) trackEvent('calendly_click');
+      else if (href.startsWith('mailto:')) trackEvent('email_click');
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, [choice]);
 
   const decide = (next: Choice) => {
     const wasGranted = choice === 'granted';
@@ -88,47 +120,32 @@ export default function CookieConsent() {
     <>
       {choice === 'granted' && (
         <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+          <Script src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`} strategy="afterInteractive" />
           <Script id="ga-init" strategy="afterInteractive">
             {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', '${GA_ID}');`}
+gtag('config', '${SITE.gaId}');`}
           </Script>
         </>
       )}
       {open && (
         <section
+          ref={banner}
           role="region"
           aria-label="Cookie choice"
-          className="fixed inset-x-0 bottom-0 z-50 border-t border-gray-700 bg-gray-900 text-gray-300 shadow-[0_-8px_24px_rgba(0,0,0,0.3)]"
+          className="fixed inset-x-0 bottom-0 z-50 border-t border-ink-700 bg-ink-900 text-fg shadow-[0_-8px_24px_rgba(0,0,0,0.35)]"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-8">
-            <div className="text-sm max-w-3xl space-y-1">
-              <p>
-                <span className="font-semibold text-white">Can I use analytics cookies?</span> I use Google Analytics to count visits and see
-                which pages are read. It only runs if you accept.
-              </p>
-              <p className="text-gray-400">
-                If you accept, Google sets cookies (named _ga) that last up to two years, and Google processes the visit data. If you reject,
-                nothing is sent to Google. You can change your choice with &ldquo;Cookie settings&rdquo; at the bottom of the page. Questions:{' '}
-                <a href="mailto:stephen@mtechsolutions.ie" className="underline underline-offset-2 hover:text-white">stephen@mtechsolutions.ie</a>
-              </p>
-            </div>
+          <div className="container-x flex flex-col gap-4 py-5 md:flex-row md:items-center md:justify-between md:gap-8">
+            <p className="t-small max-w-2xl text-fg-muted">
+              <span className="font-semibold text-fg">Can I use analytics cookies?</span> I use Google Analytics to see how many people visit, which
+              pages they read and whether they get in touch. It only runs if you accept. <Link href="/privacy/" className="underline underline-offset-2 hover:text-fg">Privacy notice</Link>
+            </p>
             <div className="grid shrink-0 grid-cols-2 gap-3">
-              <button
-                ref={firstButton}
-                type="button"
-                onClick={() => decide('denied')}
-                className="min-h-11 rounded-md border border-gray-400 px-5 font-semibold text-white hover:border-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
-              >
+              <button ref={firstButton} type="button" className="btn btn-sm btn-secondary-dark" onClick={() => decide('denied')}>
                 Reject
               </button>
-              <button
-                type="button"
-                onClick={() => decide('granted')}
-                className="min-h-11 rounded-md border border-gray-400 px-5 font-semibold text-white hover:border-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
-              >
+              <button type="button" className="btn btn-sm btn-secondary-dark" onClick={() => decide('granted')}>
                 Accept analytics
               </button>
             </div>

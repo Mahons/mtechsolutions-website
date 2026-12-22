@@ -36,30 +36,15 @@ The Next.js app is at the repository root.
 
 ### Key directories
 
-- **app/**: Next.js App Router pages and layout
-  - `page.tsx`: Home page — composes all section components
-  - `layout.tsx`: Root layout with metadata and Google Analytics
-  - `globals.css`: Global styles and Tailwind imports
-  - `components/`: One component per page section (see below)
-
-- **public/**: Static assets (images, favicon, CNAME)
-
-### Components
-
-| File | Section |
-|------|---------|
-| `Navigation.tsx` | Top nav bar |
-| `Hero.tsx` | Hero/landing section |
-| `Services.tsx` | Services offered |
-| `CaseStudies.tsx` | Case studies |
-| `About.tsx` | About Me, expertise, certifications |
-| `Contact.tsx` | Contact form |
-| `Footer.tsx` | Site footer |
-| `GoogleAnalytics.tsx` | GA4 script injection |
+- **app/**: Next.js App Router. One folder per page: `services/[slug]`, `case-studies/[slug]`, `about`, `contact`, `insights` (noindex, not linked yet), `privacy`, `[legacy]` (old-URL redirects), plus `sitemap.ts`, `robots.ts` and `not-found.tsx`.
+- **app/_lib/**: `site.ts` (constants and nav), `content.ts` (service and case study copy), `seo.ts` (metadata and JSON-LD).
+- **app/_components/**: `ui/`, `site/`, `sections/`, `contact/`, `seo/`.
+- **scripts/check-content.mjs**: blocks `npm run build` while `[CONFIRM: ...]` placeholders remain. Use `npm run build:draft` for previews.
+- **public/**: Static assets (logo, Red Hat badge, OG image, favicon, CNAME)
 
 ### Configuration
 
-- **next.config.ts**: Enables static export (`output: 'export'`)
+- **next.config.ts**: static export (`output: 'export'`), `trailingSlash: true`, unoptimised images
 - **tsconfig.json**: TypeScript configuration
 
 ## Domain and Deployment
