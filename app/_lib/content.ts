@@ -202,7 +202,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     context: 'A national policing service running applications on virtual machines needed a supported, secure platform for modern applications.',
     challenge: 'Deployments were largely manual and environments inconsistent, which made releases slow and hard to audit.',
     role: 'Lead architect on the client side, with the final say on architectural decisions. Each decision was recorded as an architecture decision record (ADR).',
-    approach: 'Red Hat OpenShift introduced as the enterprise container platform, with automated build and deployment pipelines [CONFIRM: GitOps with Argo CD, a controlled image registry and identity integration, if these were part of this platform]. [CONFIRM: whether multi-cluster management is in place and can be mentioned]',
+    approach: 'Red Hat OpenShift introduced as the enterprise container platform, with automated build and deployment pipelines [CONFIRM: GitOps, a controlled image registry and identity integration, if these were part of this platform; see copy doc for tool names]. [CONFIRM: whether multi-cluster management is in place and can be mentioned]',
     outcomes: [
       'A supported enterprise container platform in production for the organisation’s applications.',
       'Consistent, automated deployments in place of manual processes.',
@@ -255,7 +255,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     context: 'Siloed systems and limited integration made it hard for a national policing service to build new digital services, including mobile services for frontline staff.',
     challenge: 'No organisation-wide approach to designing, securing and publishing APIs.',
     role: 'Championed and led an API-first strategy. Established a dedicated API team and defined its standards and governance.',
-    approach: 'An organisation-wide API layer with consistent standards and governance [CONFIRM: whether 3scale can be named here]. One example is an integration with the Motor Insurance Bureau of Ireland: a daily feed of uninsured vehicle data, exposed through APIs to mobile applications used by frontline officers. [CONFIRM: permission to name MIBI]',
+    approach: 'An organisation-wide API layer with consistent standards and governance [CONFIRM: whether the API management product can be named; see copy doc]. One example is an integration with the Motor Insurance Bureau of Ireland: a daily feed of uninsured vehicle data, exposed through APIs to mobile applications used by frontline officers. [CONFIRM: permission to name MIBI]',
     outcomes: [
       'APIs became the foundation for new digital services and integrations.',
       'Frontline officers gained real-time lookups of uninsured vehicle data on mobile devices.',
