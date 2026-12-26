@@ -62,7 +62,7 @@ export default function HomePage() {
                   {[
                     ['Format', 'Fixed scope, remote'],
                     ['Effort', '5 to 8 days over 3 to 4 weeks, including one round of revisions'],
-                    ['Needs', 'Time with your platform and security teams'],
+                    ['Needs', 'Time with your platform, security, networking and development teams, and a sponsor'],
                     ['Covers', 'Clusters, multi-cluster, GitOps, security, identity, operations'],
                     ['You get', 'A prioritised, costed roadmap'],
                   ].map(([k, v]) => (
