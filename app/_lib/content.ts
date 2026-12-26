@@ -254,7 +254,7 @@ export const FIXED_SCOPE_SERVICES: Service[] = [
     ],
     process: [
       { title: 'Agree the scope', body: 'A 30-minute call, then a short written scope with a fixed quote or day rate.' },
-      { title: 'Analyse', body: 'Working sessions with your platform, security, networking and development teams, and with whoever looks after identity, storage and operations. We agree the list of people when we agree the scope.' },
+      { title: 'Analyse', body: 'A review of the design and configuration, and working sessions with your platform, security, networking and development teams, and with whoever looks after identity, storage and operations. We agree the list of people when we agree the scope.' },
       { title: 'Report and brief', body: 'A written report, a briefing for your team and one round of revisions with you.' },
     ],
     sections: [
